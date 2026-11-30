@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 126" preserveAspectRatio="none" fill="none">
+<defs><path id="rim" d="M66 4H474C492 4 503 13 507 23C522 26 530 38 530 49C530 55 534 60 539 63C534 66 530 71 530 77C530 88 522 100 507 103C503 113 492 122 474 122H66C48 122 37 113 33 103C18 100 10 88 10 77C10 71 6 66 1 63C6 60 10 55 10 49C10 38 18 26 33 23C37 13 48 4 66 4Z"/>
+<linearGradient id="petal" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ed9da9"/><stop offset="1" stop-color="#f8dbd6"/></linearGradient>
+<g id="lotus" transform="translate(19 -1) translate(49 63) scale(1.14) translate(-49 -63)" stroke-width=".48">
+<path d="M49 71C40 65 41 57 49 48C55 55 57 63 49 71Z" fill="url(#petal)"/>
+<path d="M49 71C42 73 34 68 31 61C38 60 45 64 49 71Z" fill="url(#petal)" opacity=".76"/>
+<path d="M49 71C57 73 64 67 67 60C59 60 53 64 49 71Z" fill="url(#petal)" opacity=".68"/>
+<path d="M49 69Q51 61 49 54M46 70Q40 67 36 64M52 70Q58 67 63 63" stroke="#fff2ec" stroke-width=".8"/>
+</g></defs>
+<g stroke="#c78382" stroke-width="1.2"><use href="#rim"/><use href="#rim" transform="translate(6 5) scale(.978 .92)" opacity=".64"/></g>
+<g stroke="#cf9392" stroke-width=".5" stroke-linejoin="round"><use href="#lotus"/><use href="#lotus" transform="translate(540) scale(-1 1)"/></g>
+</svg>

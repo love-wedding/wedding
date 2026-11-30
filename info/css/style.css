@@ -606,6 +606,17 @@ button {
     position: relative;
 }
 
+.catalog-section .section-title {
+    font-size: 2.1rem;
+    margin-bottom: 12px;
+}
+
+.catalog-section .section-desc {
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
 /* Filter Bar & Controls */
 .catalog-controls {
     background: #ffffff;
@@ -2246,4 +2257,48 @@ button {
         padding: 6px 10px;
         font-size: 0.72rem;
     }
+}
+
+.card-description {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin: 0 0 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Đồng bộ chiều cao và vị trí button trên tất cả card */
+.wedding-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Nội dung card */
+.wedding-card .card-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Phần mô tả */
+.wedding-card .card-description {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #777;
+    margin: 8px 0 12px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Đẩy cụm button xuống cuối card */
+.wedding-card .card-actions-row {
+    margin-top: auto;
+    padding-top: 10px;
 }

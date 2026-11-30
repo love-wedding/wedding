@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <script src="config/wedding-config.js" data-thiep-wedding-config="v2"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#f7efe7">
+    <title>Thiệp cưới</title>
+    <meta name="description" content="">
+    <link rel="preload" href="assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/svn-waliglona.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/lotus-petal-fall.svg" as="image">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <style>
+        @media(max-width:760px) {
+            .thiep-preview-back {
+                display: inline-flex !important
+            }
+        }
+
+        @media(display-mode:standalone) and (min-width:761px) {
+            .thiep-preview-back {
+                display: inline-flex !important;
+                padding: 0 14px !important;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, .9) !important;
+                color: #5a3d33 !important;
+                text-decoration: none !important;
+                text-shadow: none !important;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, .12)
+            }
+        }
+    </style>
+    <script>(function () {
+            var ua = navigator.userAgent || "";
+            var ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+            if (ios) {
+                var m = document.querySelector('meta[name="viewport"]');
+                if (!m) { m = document.createElement("meta"); m.name = "viewport"; m.content = "width=device-width,initial-scale=1"; document.head.appendChild(m); }
+                if (!/maximum-scale/i.test(m.content)) m.content += ",maximum-scale=1";
+            }
+            window.addEventListener("load", function () {
+                function show() { var a = document.querySelectorAll("img[data-extra-photo]"); for (var i = 0; i < a.length; i++) { var x = a[i], p = x.parentElement; if (x.style.display === "none") x.style.display = ""; var d = x.getAttribute("data-default-src"); if (d && !x.getAttribute("src")) x.setAttribute("src", d); if (x.hidden) x.hidden = false; for (var q = p; q && q !== document.body && !/^(SECTION|MAIN)$/.test(q.tagName); q = q.parentElement) { if (q.style.display !== "none" && !q.hidden) continue; var n = q.querySelectorAll("img").length; if (n && n === q.querySelectorAll("img[data-extra-photo]").length) { if (q.style.display === "none") q.style.display = ""; q.hidden = false; } } var e = x.closest(".is-empty"); if (e) e.classList.remove("is-empty"); } }
+                show(); var R = window.THIEP_RENDER; if (typeof R === "function") window.THIEP_RENDER = function () { var r = R.apply(this, arguments); show(); return r; };
+            });
+            var b = document.querySelector(".thiep-preview-back"); if (!b) return; var done = false, timer = 0, sx = 0, sy = 0, moved = false;
+            function host() { var d = document.querySelectorAll("dialog[open]"), t = d.length ? d[d.length - 1] : document.body; if (b.parentNode !== t) t.appendChild(b); }
+            host(); new MutationObserver(host).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"] });
+            function back() { try { var r = new URL(document.referrer); return r.origin === location.origin && (r.pathname.indexOf("/templates/") === 0 || r.pathname.indexOf("/mau-thiep") === 0); } catch (e) { return false; } }
+            function go(e) {
+                if (e) { e.preventDefault(); e.stopPropagation(); } if (done) return; done = true; b.style.opacity = ".55";
+                var href = b.getAttribute("href");
+                if (back() && history.length > 1) { history.back(); timer = setTimeout(function () { if (!document.hidden) location.replace(href); }, 2500); } else location.replace(href);
+            }
+            window.addEventListener("pageshow", function () { clearTimeout(timer); done = false; b.style.opacity = ""; });
+            b.addEventListener("touchstart", function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; moved = false; e.stopPropagation(); }, { passive: true });
+            b.addEventListener("touchmove", function (e) { var t = e.touches[0]; if (Math.abs(t.clientX - sx) + Math.abs(t.clientY - sy) > 12) moved = true; }, { passive: true });
+            b.addEventListener("touchend", function (e) { if (moved) { e.preventDefault(); return; } go(e); }, { passive: false }); b.addEventListener("click", go);
+        })();</script>
+    <main id="invitation-page">
+        <section class="cover" id="welcome-screen" data-module="intro" aria-label="Màn hình chào mừng">
+            <div class="welcome-art">
+                <img class="bow" src="assets/welcome-bow.webp" alt="" width="793" height="1586">
+                <img class="lotus" src="assets/welcome-lotus.webp" alt="" width="738" height="1107">
+                <div class="welcome-copy">
+                    <h1 class="couple-names"><span data-groom></span> <span class="names-second" data-bride></span></h1>
+                    <p class="invite-label" data-welcome-prefix></p>
+                    <div class="guest"><span id="guest" class="custom-guest-name" data-guest></span></div>
+                </div>
+                <button class="open-button" id="open-invitation" type="button" data-action="invitation.start"><span
+                        data-start-label>Mở thiệp</span></button>
+            </div>
+        </section>
+        <section id="dau-thiep" class="hero" data-module="intro" tabindex="-1" aria-labelledby="couple-names">
+            <div class="hero-card">
+                <img class="hero-pink-silk" src="assets/hero-pink-silk.webp" alt="" width="900" height="600">
+                <p data-kicker></p>
+                <h1 id="couple-names"><span data-groom></span><br><span data-bride></span></h1>
+                <figure class="hero-frame"><img data-hero src="assets/hero-photo.webp" alt="" width="1024"
+                        height="1536"></figure>
+                <img class="hero-lotus" src="assets/welcome-lotus.webp" alt="" width="738" height="1107">
+                <img class="hero-joy" src="assets/hero-joy.webp" alt="" width="390" height="364">
+            </div>
+        </section>
+        <section class="invitation" id="loi-moi" data-module="invitation" aria-labelledby="invitation-title">
+            <div class="invitation-card">
+                <img loading="lazy" decoding="async" class="invitation-lanterns" src="assets/invitation-lanterns.webp"
+                    alt="" width="360" height="555">
+                <h2 id="invitation-title" data-greeting></h2>
+                <p class="invitation-guest custom-guest-name" data-guest></p>
+                <hr>
+                <p class="invitation-verse" data-invitation-message></p>
+            </div>
+        </section>
+        <section class="families" id="gia-dinh" data-module="families" aria-labelledby="families-title">
+            <div class="families-inner">
+                <h2 id="families-title">Hai bên gia đình</h2>
+                <div class="family-columns" id="families">
+                    <article class="family-side" data-family-slot="0">
+                        <h3></h3>
+                        <p class="parents"></p>
+                        <p class="hometown"></p>
+                    </article>
+                    <article class="family-side" data-family-slot="1">
+                        <h3></h3>
+                        <p class="parents"></p>
+                        <p class="hometown"></p>
+                    </article>
+                </div>
+                <p class="family-welcome">Rất hân hạnh được đón tiếp quý khách</p>
+                <div class="family-ornament" aria-hidden="true">
+                    <img loading="lazy" decoding="async" class="family-lotus-frame" src="assets/family-lotus-frame.webp"
+                        alt="" width="1080" height="1046">
+                    <img loading="lazy" decoding="async" class="families-joy" src="assets/hero-joy.webp" alt=""
+                        width="390" height="364">
+                </div>
+            </div>
+        </section>
+        <section id="thoi-gian-dia-diem" class="wedding-events" data-module="venues" aria-labelledby="events-title">
+            <div class="events-paper">
+                <h2 id="events-title">Thời gian và địa điểm</h2>
+                <article class="event-ceremony" data-venue-slot="0">
+                    <p class="event-side"></p>
+                    <h3></h3>
+                    <p class="event-date"><time></time></p>
+                    <!-- <p class="event-address"></p><a class="directions" target="_blank" rel="noopener noreferrer">Xem chỉ
+                        đường →</a> -->
+                </article>
+                <article class="event-ceremony" data-venue-slot="1">
+                    <p class="event-side"></p>
+                    <h3></h3>
+                    <p class="event-date"><time></time></p>
+                    <!-- <p class="event-address"></p><a class="directions" target="_blank" rel="noopener noreferrer">Xem chỉ
+                        đường →</a> -->
+                </article>
+                <img loading="lazy" decoding="async" class="events-lotus" src="assets/events-lotus.webp" alt=""
+                    width="481" height="860">
+            </div>
+        </section>
+        <section id="tiec-cuoi" class="receptions" data-reception-section aria-labelledby="reception-title">
+            <div class="reception-inner">
+                <h2 id="reception-title">Thông tin tiệc cưới</h2>
+                <div class="reception-tabs" role="tablist" aria-label="Chọn nhà">
+                    <button type="button" data-reception="groom" role="tab" id="party-tab-groom"
+                        aria-controls="reception-groom" aria-selected="true" aria-pressed="true" tabindex="0">Nhà
+                        trai</button>
+                    <button type="button" data-reception="bride" role="tab" id="party-tab-bride"
+                        aria-controls="reception-bride" aria-selected="false" aria-pressed="false" tabindex="-1">Nhà
+                        gái</button>
+                </div>
+                <p class="party-script">Tiệc mừng</p>
+                <p class="party-intro">Trân trọng kính mời bạn đến chung vui</p>
+                <article class="party-panel" id="reception-groom" role="tabpanel" aria-labelledby="party-tab-groom">
+                    <div class="party-date-band">
+                        <div class="party-when">
+                            <div class="party-day">
+                                <p class="party-weekday"></p><strong class="party-date"></strong>
+                                <p class="party-month"></p>
+                            </div>
+                            <div class="party-time"><em>Vào lúc</em><strong></strong></div>
+                        </div>
+                        <p class="party-lunar"></p>
+                    </div>
+                    <div class="party-venue">
+                        <h3></h3>
+                        <p class="party-place"></p>
+                        <p class="party-address"></p><a class="directions" target="_blank" rel="noopener noreferrer">Bản
+                            đồ chỉ đường →</a>
+                    </div>
+                </article>
+                <article class="party-panel" id="reception-bride" role="tabpanel" aria-labelledby="party-tab-bride"
+                    hidden>
+                    <div class="party-date-band">
+                        <div class="party-when">
+                            <div class="party-day">
+                                <p class="party-weekday"></p><strong class="party-date"></strong>
+                                <p class="party-month"></p>
+                            </div>
+                            <div class="party-time"><em>Vào lúc</em><strong></strong></div>
+                        </div>
+                        <p class="party-lunar"></p>
+                    </div>
+                    <div class="party-venue">
+                        <h3></h3>
+                        <p class="party-place"></p>
+                        <p class="party-address"></p><a class="directions" target="_blank" rel="noopener noreferrer">Bản
+                            đồ chỉ đường →</a>
+                    </div>
+                </article>
+                <img loading="lazy" decoding="async" class="reception-lotus" src="assets/invitation-lotus.webp" alt=""
+                    width="360" height="905">
+            </div>
+        </section>
+        <section id="lich-trinh" class="schedule" data-module="schedules" aria-labelledby="schedule-title">
+            <div class="schedule-inner">
+                <div class="schedule-photos">
+                    <figure class="schedule-hero"><img loading="lazy" decoding="async" data-schedule-hero
+                            data-extra-photo="schedule" data-extra-photo-label="Ảnh trái lịch trình"
+                            src="assets/hero-photo.webp" alt="" width="1024" height="1536"></figure>
+                    <figure class="schedule-story"><img loading="lazy" decoding="async" src="assets/schedule-photo.webp"
+                            alt="Cặp đôi áo dài nắm tay trong vườn" data-extra-photo="story"
+                            data-extra-photo-label="Ảnh lịch trình" width="1080" height="810"></figure>
+                </div>
+                <h2 id="schedule-title">Lịch trình <span>ngày cưới</span></h2>
+                <div class="schedule-tabs" role="tablist" aria-label="Chọn lịch trình hai nhà">
+                    <button type="button" data-schedule="groom" role="tab" id="program-tab-groom"
+                        aria-controls="schedule-groom" aria-selected="true" aria-pressed="true" tabindex="0">Nhà
+                        trai</button>
+                    <button type="button" data-schedule="bride" role="tab" id="program-tab-bride"
+                        aria-controls="schedule-bride" aria-selected="false" aria-pressed="false" tabindex="-1">Nhà
+                        gái</button>
+                </div>
+                <dl class="schedule-list" id="schedule-groom" role="tabpanel" aria-labelledby="program-tab-groom"></dl>
+                <dl class="schedule-list" id="schedule-bride" role="tabpanel" aria-labelledby="program-tab-bride"
+                    hidden></dl>
+            </div>
+            <div class="schedule-footer" aria-hidden="true">
+                <img loading="lazy" decoding="async" class="schedule-lotus" src="assets/schedule-lotus-cluster.webp"
+                    alt="" width="491" height="645">
+                <img loading="lazy" decoding="async" class="schedule-joy" src="assets/hero-joy.webp" alt="" width="390"
+                    height="364">
+            </div>
+        </section>
+        <section id="album" class="album" data-module="gallery" aria-labelledby="album-title">
+            <div class="album-inner">
+                <h2 id="album-title">Album ảnh</h2>
+                <div class="album-scatter">
+                    <button class="album-print album-print-1" type="button" data-photo="0" aria-label="Mở ảnh 1"><img
+                            loading="lazy" alt="" decoding="async"></button>
+                    <button class="album-print album-print-2" type="button" data-photo="1" aria-label="Mở ảnh 2"><img
+                            loading="lazy" alt="" decoding="async"></button>
+                    <button class="album-print album-print-3" type="button" data-photo="2" aria-label="Mở ảnh 3"><img
+                            loading="lazy" alt="" decoding="async"></button>
+                    <button class="album-print album-print-4" type="button" data-photo="3" aria-label="Mở ảnh 4"><img
+                            loading="lazy" alt="" decoding="async"></button>
+                    <button class="album-print album-print-5" type="button" data-photo="4" aria-label="Mở ảnh 5"><img
+                            loading="lazy" alt="" decoding="async"></button>
+                    <button class="album-print album-print-6" type="button" data-photo="5" aria-label="Mở ảnh 6"><img
+                            loading="lazy" alt="" decoding="async"></button>
+                </div>
+                <!-- <button class="album-more" type="button" data-action="gallery.open">Xem thêm ảnh →</button> -->
+            </div>
+        </section>
+        <section id="trang-phuc" class="dresscode" data-module="dressCode" aria-labelledby="dresscode-title">
+            <div class="dresscode-inner">
+                <h2 id="dresscode-title">Trang phục <span>dự tiệc</span></h2>
+                <div class="dresscode-palette dresscode-dots" id="dress-palette" role="img"
+                    aria-label="Màu trang phục gợi ý"></div>
+                <p id="dress-note"></p>
+            </div>
+        </section>
+        <dialog class="album-viewer" id="album-viewer" aria-label="Album ảnh cưới">
+            <button class="album-close" type="button" data-close aria-label="Đóng album">×</button>
+            <button class="album-prev" type="button" data-action="gallery.previous" aria-label="Ảnh trước">‹</button>
+            <figure class="album-large"><img loading="lazy" decoding="async" id="album-large-image" alt="">
+                <figcaption class="album-counter" aria-live="polite"></figcaption>
+            </figure>
+            <button class="album-next" type="button" data-action="gallery.next" aria-label="Ảnh tiếp">›</button>
+        </dialog>
+        <script>
+            window.__THIEP_SHEET_API__ = "https://script.google.com/macros/s/AKfycbwpARO-N_VrscuZFh7OJZ2ITPQAdLBEU2n60RIqJF8s5tjTw7nPEnmrR41rvR2xoANP/exec";
+        </script>
+        <section id="loi-chuc" class="wishes" data-module="wishes" aria-labelledby="wishes-title">
+            <div class="wishes-inner">
+                <h2 id="wishes-title">Lời chúc <span>yêu thương</span></h2>
+                <div class="wish-list" id="wish-list" aria-live="polite"></div>
+                <div class="wish-actions">
+                    <nav class="wish-pagination" aria-label="Phân trang lời chúc"></nav>
+                    <button type="button" class="wish-open" data-action="wishes.open">Gửi lời chúc</button>
+                </div>
+                <div class="wish-art" aria-hidden="true">
+                    <img loading="lazy" decoding="async" class="wish-lotus" src="assets/invitation-lotus-right.webp"
+                        alt="" width="360" height="399">
+                    <img loading="lazy" decoding="async" class="wish-joy" src="assets/hero-joy.webp" alt="" width="390"
+                        height="364">
+                </div>
+            </div>
+        </section>
+        <dialog class="wish-dialog" id="wish-dialog" aria-labelledby="wish-form-title">
+            <button class="wish-close" type="button" data-close aria-label="Đóng lời chúc">×</button>
+            <form class="wish-form" id="wish-form" data-form="wishes">
+                <h2 id="wish-form-title">Gửi lời chúc</h2>
+                <label for="wish-name">Tên của bạn</label>
+                <input id="wish-name" name="wishName" required maxlength="80" autocomplete="name">
+                <label for="wish-relation">Bạn là</label>
+                <input id="wish-relation" name="wishRelation" maxlength="80"
+                    placeholder="Ví dụ: Bạn cô dâu, đồng nghiệp…">
+                <label for="wish-attend">Xác nhận tham dự</label>
+                <select id="wish-attend" name="wishAttend" required>
+                    <option value="">Vui lòng chọn</option>
+                    <option value="Có">Mình sẽ tham dự</option>
+                    <option value="Không">Mình không thể tham dự</option>
+                </select>
+                <label for="wish-text">Lời chúc dành cho hai bạn</label>
+                <textarea id="wish-text" name="wishMessage" required maxlength="300" rows="4"></textarea>
+                <button type="submit" data-action="wishes.submit">Gửi lời chúc</button>
+                <p class="wish-form-status wish-error" role="status"></p>
+            </form>
+        </dialog>
+        <!-- <section id="xac-nhan" class="rsvp" data-module="rsvp" aria-labelledby="rsvp-title">
+            <div class="rsvp-inner">
+                <h2 id="rsvp-title">XÁC NHẬN THAM DỰ</h2>
+                <div class="rsvp-divider" aria-hidden="true"></div>
+                <p class="rsvp-intro">Sự hiện diện của bạn là niềm hạnh phúc<br>trong ngày đặc biệt của chúng mình.</p>
+                <form class="rsvp-form rsvp-live-form" id="rsvp-form" data-form="rsvp">
+                    <fieldset>
+                        <legend>Bạn sẽ đến chung vui cùng chúng mình chứ?</legend>
+                        <label class="rsvp-choice"><input type="radio" name="response" value="yes" checked><span>Mình sẽ
+                                tham dự</span><img loading="lazy" decoding="async" class="rsvp-seal"
+                                src="assets/rsvp-seal.webp" alt="" width="364" height="367"></label>
+                        <label class="rsvp-choice"><input type="radio" name="response" value="no"><span>Mình không thể
+                                tham dự</span><img loading="lazy" decoding="async" class="rsvp-seal"
+                                src="assets/rsvp-seal.webp" alt="" width="364" height="367"></label>
+                    </fieldset>
+                    <div id="rsvp-message-field" class="rsvp-message-field">
+                        <label for="rsvp-message">Lời nhắn của bạn <em>(không bắt buộc)</em></label>
+                        <textarea id="rsvp-message" name="message" rows="3" maxlength="300"
+                            placeholder="Nhắn đôi lời đến chúng mình…"></textarea>
+                    </div>
+                    <button type="submit" data-action="rsvp.submit">GỬI XÁC NHẬN</button>
+                    <p class="rsvp-status" id="rsvp-status" role="status" data-thiep-rsvp-status hidden></p>
+                </form>
+            </div>
+        </section> -->
+        <section id="qua-mung" class="wedding-gifts" data-module="gift" aria-labelledby="gifts-title">
+            <div class="gifts-inner">
+                <img loading="lazy" decoding="async" class="gifts-lanterns" src="assets/gift-lantern.webp" alt=""
+                    width="360" height="645">
+                <h2 id="gifts-title">Quà mừng <span>hạnh phúc</span></h2>
+                <div class="gifts-emblem" aria-hidden="true"><i></i><img loading="lazy" decoding="async"
+                        src="assets/hero-joy.webp" alt="" width="390" height="364"><i></i></div>
+                <div class="gift-houses">
+                    <article class="gift-house" data-gift-house="groom" aria-labelledby="gift-groom-title">
+                        <h3 id="gift-groom-title">Nhà trai</h3><button class="gift-open" type="button"
+                            data-action="gift.open.groom" aria-haspopup="dialog" aria-controls="gift-groom-dialog">Mở
+                            quà mừng <span aria-hidden="true">→</span></button>
+                    </article>
+                    <article class="gift-house" data-gift-house="bride" aria-labelledby="gift-bride-title">
+                        <h3 id="gift-bride-title">Nhà gái</h3><button class="gift-open" type="button"
+                            data-action="gift.open.bride" aria-haspopup="dialog" aria-controls="gift-bride-dialog">Mở
+                            quà mừng <span aria-hidden="true">→</span></button>
+                    </article>
+                </div>
+                <img loading="lazy" decoding="async" class="gifts-lotus" src="assets/schedule-lotus-cluster.webp" alt=""
+                    width="491" height="645">
+            </div>
+        </section>
+        <dialog class="gift-dialog" id="gift-groom-dialog" data-gift-side="groom"
+            aria-labelledby="gift-groom-dialog-title">
+            <button class="gift-close" type="button" data-close aria-label="Đóng quà mừng">×</button>
+            <h2 id="gift-groom-dialog-title">Nhà trai</h2>
+            <div class="gift-row">
+                <div class="gift-qr"><span>QR<br>NHÀ TRAI</span><img loading="lazy" decoding="async"
+                        class="gift-qr-image" alt=""></div>
+                <div class="gift-info">
+                    <p class="gift-bank"></p>
+                    <p class="gift-holder"></p>
+                    <p class="gift-account"></p><button class="gift-copy" type="button">Sao chép số tài khoản</button>
+                </div>
+            </div>
+            <p class="gift-status" role="status"></p>
+        </dialog>
+        <dialog class="gift-dialog" id="gift-bride-dialog" data-gift-side="bride"
+            aria-labelledby="gift-bride-dialog-title">
+            <button class="gift-close" type="button" data-close aria-label="Đóng quà mừng">×</button>
+            <h2 id="gift-bride-dialog-title">Nhà gái</h2>
+            <div class="gift-row">
+                <div class="gift-qr"><span>QR<br>NHÀ GÁI</span><img loading="lazy" decoding="async"
+                        class="gift-qr-image" alt=""></div>
+                <div class="gift-info">
+                    <p class="gift-bank"></p>
+                    <p class="gift-holder"></p>
+                    <p class="gift-account"></p><button class="gift-copy" type="button">Sao chép số tài khoản</button>
+                </div>
+            </div>
+            <p class="gift-status" role="status"></p>
+        </dialog>
+        <section id="cam-on" class="thankyou" data-module="footer" aria-labelledby="thankyou-title">
+            <div class="thankyou-inner">
+                <div class="thankyou-scene"><img loading="lazy" decoding="async" src="assets/thankyou-pond.webp"
+                        alt="Cô dâu chú rể bên hồ sen trong vườn" data-extra-photo="thanks"
+                        data-extra-photo-label="Ảnh lời cảm ơn" width="1080" height="1350"></div>
+                <div class="thankyou-copy">
+                    <h2 id="thankyou-title">Cảm ơn bạn</h2>
+                    <p id="thanks-message"></p>
+                    <button type="button" class="back-to-invitation" data-back-to-top>Về đầu thiệp ↑</button>
+                </div>
+                <img loading="lazy" decoding="async" class="thankyou-lotus" src="assets/gift-lotus.webp" alt=""
+                    width="360" height="561">
+            </div>
+        </section>
+    </main>
+    <audio id="wedding-music" preload="none"></audio>
+    <button type="button" class="music-toggle" id="music-toggle" data-action="music.toggle" aria-label="Phát nhạc nền"
+        aria-pressed="false" title="Nhạc nền" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" aria-hidden="true">
+            <path d="M9 18V5l11-2v13M9 8l11-2" />
+            <ellipse cx="6" cy="18" rx="3" ry="2" />
+            <ellipse cx="17" cy="16" rx="3" ry="2" />
+            <path class="music-slash" d="M3 3l18 18" />
+        </svg></button>
+    <p class="page-toast" id="page-toast" role="status"></p>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="renderer.js"></script>
+    <script src="effects.js" defer></script>
+    <script src="petals.js" defer></script>
+    <!-- <script src="catalogue-autoscroll.js" defer></script> -->
+</body>
+
+</html>
