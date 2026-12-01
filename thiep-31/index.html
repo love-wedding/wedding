@@ -205,8 +205,9 @@
                 <header class="section-heading">
                     <h2>ALBUM ẢNH</h2>
                 </header>
-                <div class="album-grid" id="album-grid"></div><button type="button" class="text-button" id="open-album"
-                    data-action="gallery.open">XEM THÊM ẢNH <span aria-hidden="true">→</span></button>
+                <div class="album-grid" id="album-grid"></div>
+                <!-- <button type="button" class="text-button" id="open-album"
+                    data-action="gallery.open">XEM THÊM ẢNH <span aria-hidden="true">→</span></button> -->
             </section>
             <section class="dress section" data-module="dressCode">
                 <header class="section-heading">
@@ -225,7 +226,7 @@
                         class="primary" id="open-wish" type="button" data-action="wishes.open">GỬI LỜI CHÚC</button>
                 </div>
             </section>
-            <section class="rsvp section" id="rsvp" data-module="rsvp">
+            <!-- <section class="rsvp section" id="rsvp" data-module="rsvp">
                 <header class="section-heading">
                     <h2>XÁC NHẬN THAM DỰ</h2>
                 </header>
@@ -240,7 +241,7 @@
                         type="submit" data-action="rsvp.submit">GỬI XÁC NHẬN</button>
                     <p id="rsvp-status" class="form-status" role="status" data-thiep-rsvp-status hidden></p>
                 </form>
-            </section>
+            </section> -->
             <div class="closing-wine">
                 <section class="gifts section" data-module="gift">
                     <header class="section-heading">
@@ -253,8 +254,9 @@
                         <header class="section-heading">
                             <h2>LỜI CẢM ƠN</h2>
                         </header>
-                        <p class="footer-note" id="thanks-message"></p><a class="footer-top" href="#invitation">Về đầu
-                            thiệp ↑</a>
+                        <p class="footer-note" id="thanks-message"></p>
+                        <!-- <a class="footer-top" href="#invitation">Về đầu
+                            thiệp ↑</a> -->
                     </div>
                 </footer>
             </div>
@@ -279,12 +281,24 @@
         <h2 id="wish-title">GỬI LỜI CHÚC</h2>
         <p class="handwritten">Một lời thương, gửi trăm năm</p>
         <form id="wish-form" data-form="wishes"><label class="field">Tên của bạn<input name="wishName"
-                    autocomplete="name" required maxlength="80" placeholder="Bạn tên là..."></label><label
-                class="field">Lời chúc<textarea name="wishMessage" required maxlength="300" rows="4"
+                    autocomplete="name" required maxlength="80" placeholder="Bạn tên là..."></label>
+            <label class="field">Bạn là gì của cô dâu chú rể?<select name="relation" required>
+                    <option value="" selected disabled>Chọn mối quan hệ</option>
+                    <option value="Bạn cô dâu">Bạn cô dâu</option><option value="Bạn chú rể">Bạn chú rể</option>
+                    <option value="Người thân">Người thân</option><option value="Đồng nghiệp">Đồng nghiệp</option>
+                    <option value="Khác">Khác</option>
+                </select></label>
+            <fieldset class="attendance wish-attendance"><legend>Bạn có tham dự không?</legend>
+                <label><input type="radio" name="attend" value="Có" required> Có, mình sẽ tham dự</label>
+                <label><input type="radio" name="attend" value="Không"> Rất tiếc, mình không thể tham dự</label>
+            </fieldset>
+            <label class="field">Lời chúc<textarea name="wishMessage" required maxlength="300" rows="4"
                     placeholder="Gửi lời chúc đến chúng mình..."></textarea></label><button class="primary"
                 type="submit" data-action="wishes.submit">GỬI LỜI CHÚC</button></form>
     </dialog>
     <div class="toast" id="toast" role="status"></div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="wishes-api.js"></script>
     <script src="renderer.js"></script>
     <script src="effects.js" defer></script>
     <script src="reception.js" defer></script>

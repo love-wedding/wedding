@@ -185,6 +185,34 @@ window.THIEP_VIEW = (function freeze(value) {
       "alt": "Cùng nắm tay bước vào hành trình mới",
       "width": 800,
       "height": 1200
+    },
+    {
+      "id": "album-05",
+      "url": "./assets/recreated/album-main.webp",
+      "alt": "Khoảnh khắc cô dâu chú rể bên nhau",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "album-06",
+      "url": "./assets/recreated/album-smile.webp",
+      "alt": "Nụ cười hạnh phúc trong ngày cưới",
+      "width": 800,
+      "height": 1200
+    },
+    {
+      "id": "album-07",
+      "url": "./assets/recreated/portrait.webp",
+      "alt": "Chân dung cô dâu chú rể",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "id": "album-08",
+      "url": "./assets/recreated/album-walk.webp",
+      "alt": "Cùng nhau bước vào hành trình mới",
+      "width": 800,
+      "height": 1200
     }
   ],
   "dressCode": {
@@ -222,7 +250,8 @@ window.THIEP_VIEW = (function freeze(value) {
     "loop": true
   },
   "wishes": {
-    "maxVisibleEntries": 30
+    "maxVisibleEntries": 30,
+    "apiUrl": "https://script.google.com/macros/s/AKfycbwpARO-N_VrscuZFh7OJZ2ITPQAdLBEU2n60RIqJF8s5tjTw7nPEnmrR41rvR2xoANP/exec"
   },
   "rsvp": {
     "allowMessage": true
