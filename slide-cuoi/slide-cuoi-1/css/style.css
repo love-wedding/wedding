@@ -274,6 +274,25 @@ body {
     }
 }
 
+/* =========================================================
+   SLIDE 2 - CINEMATIC SLOW ZOOM IN
+   ========================================================= */
+
+.ken-burns-zoom-slide2 {
+    animation: slide2CinematicZoom 14s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    will-change: transform;
+}
+
+@keyframes slide2CinematicZoom {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.16);
+    }
+}
+
 @keyframes kenBurnsZoomOut {
     0% {
         transform: scale(1.08) translate3d(0, -1%, 0);
@@ -392,6 +411,21 @@ body {
     height: 100%;
     object-fit: cover;
     object-position: center 22%;
+}
+
+/* ZOOM RIÊNG CHO SLIDE ĐẦU TIÊN */
+.slide-main-wrapper.mode-intro .slide-main-image.ken-burns-in {
+    animation: introZoomIn 8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes introZoomIn {
+    0% {
+        transform: scale(1.0) translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: scale(1.14) translate3d(0, -1.2%, 0);
+    }
 }
 
 .intro-content {
@@ -532,6 +566,86 @@ body {
     100% {
         opacity: 1;
         transform: scale(1);
+    }
+}
+
+
+/* =========================================================
+   CINEMATIC TEXT ANIMATION - INTRO SLIDE
+   ========================================================= */
+
+/* Tiêu đề nhỏ */
+.intro-content .intro-tagline {
+    animation: cinematicFadeUp 1.3s ease 0.4s both;
+}
+
+/* SAVE THE DATE */
+.intro-content .intro-script-wrapper {
+    animation: cinematicScriptReveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+}
+
+/* Tên cô dâu chú rể - bỏ animation chung của cha */
+.intro-content .intro-couple-names {
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+
+/* Tên chú rể */
+.intro-content .name-groom {
+    opacity: 0;
+    animation: cinematicFadeUp 1.2s ease 1.6s both;
+}
+
+/* Dấu & */
+.intro-content .name-ampersand {
+    opacity: 0;
+    animation: cinematicFadeUp 1s ease 1.9s both;
+}
+
+/* Tên cô dâu */
+.intro-content .name-bride {
+    opacity: 0;
+    animation: cinematicFadeUp 1.2s ease 2.2s both;
+}
+
+/* Ngày cưới */
+.intro-content .intro-date {
+    animation: cinematicFadeUp 1.3s ease 2.7s both;
+}
+
+/* Hiệu ứng chữ xuất hiện */
+@keyframes cinematicFadeUp {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 25px, 0);
+        filter: blur(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+    }
+}
+
+/* Hiệu ứng SAVE THE DATE phóng lớn và rõ nét */
+@keyframes cinematicScriptReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.82) translateY(20px);
+        filter: blur(12px);
+    }
+
+    60% {
+        opacity: 1;
+        filter: blur(2px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
     }
 }
 
@@ -1008,4 +1122,356 @@ body {
 
 .lighting-beam {
     display: none !important;
+}
+
+/* ==========================================================================
+   VIDEO EXPORT & DOWNLOAD EXTENSIONS (OFFLINE FAST RENDER)
+   ========================================================================== */
+
+/* Nút Tải Video nổi bật trên thanh điều khiển */
+.btn-export-highlight {
+    background: rgba(212, 175, 55, 0.2) !important;
+    border-color: rgba(212, 175, 55, 0.7) !important;
+    color: var(--gold-light) !important;
+}
+
+.btn-export-highlight:hover {
+    background: var(--gold-primary) !important;
+    color: #0d1117 !important;
+    box-shadow: 0 0 16px rgba(212, 175, 55, 0.7);
+    transform: scale(1.12);
+}
+
+/* Tên Khách Mời trên Slide 1 */
+.intro-guest-badge {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 7px 24px;
+    background: rgba(20, 26, 23, 0.88);
+    border: 1px solid rgba(212, 175, 55, 0.8);
+    border-radius: 30px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 175, 55, 0.3);
+    backdrop-filter: blur(8px);
+    animation: introFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+.intro-guest-badge span.guest-label {
+    font-family: var(--font-sans);
+    font-size: clamp(0.65rem, 0.85vw, 0.82rem);
+    letter-spacing: 0.25em;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+}
+
+.intro-guest-badge span.guest-name {
+    font-family: var(--font-sans);
+    font-size: clamp(0.75rem, 1vw, 0.95rem);
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+}
+
+/* Lời cảm ơn khách mời trên Outro Slide */
+.outro-guest-thanks {
+    margin-top: 16px;
+    font-family: var(--font-sans);
+    font-size: clamp(0.8rem, 1.15vw, 1.15rem);
+    letter-spacing: 0.1em;
+    color: var(--gold-light);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.outro-guest-thanks span {
+    font-weight: 700;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Nhóm nhập liệu Khách Mời & Nút Copy Link */
+.guest-input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-copy-url {
+    background: rgba(212, 175, 55, 0.2);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    color: var(--gold-light);
+    padding: 0 16px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.btn-copy-url:hover {
+    background: var(--gold-primary);
+    color: #0d1117;
+}
+
+.form-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   MODAL XUẤT VIDEO (EXPORT SETTINGS & PRESETS)
+   ========================================================================== */
+.modal-export-card,
+.modal-progress-card {
+    max-width: 580px;
+    width: 92%;
+}
+
+.export-note-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.export-note-banner .bolt-icon {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.export-note-banner strong {
+    color: var(--gold-light);
+}
+
+/* Nhóm Radio Presets độ phân giải */
+.radio-preset-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.radio-preset {
+    cursor: pointer;
+}
+
+.radio-preset input[type="radio"] {
+    display: none;
+}
+
+.preset-box {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 10px 6px;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.radio-preset:hover .preset-box {
+    border-color: rgba(212, 175, 55, 0.6);
+    background: rgba(212, 175, 55, 0.08);
+}
+
+.radio-preset input[type="radio"]:checked + .preset-box {
+    border-color: var(--gold-primary);
+    background: rgba(212, 175, 55, 0.18);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.preset-title {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.radio-preset input[type="radio"]:checked + .preset-box .preset-title {
+    color: var(--gold-light);
+}
+
+.preset-desc {
+    display: block;
+    font-size: 0.66rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 3px;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.export-tech-specs {
+    font-size: 0.74rem;
+    color: rgba(212, 175, 55, 0.85);
+    background: rgba(0, 0, 0, 0.35);
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-align: center;
+    border: 1px dashed rgba(212, 175, 55, 0.3);
+    margin-top: 10px;
+}
+
+.btn-start-render {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--gold-primary) 0%, #fff0b8 50%, var(--gold-primary) 100%) !important;
+    color: #0b0f13 !important;
+    font-weight: 700 !important;
+    padding: 11px 26px !important;
+    box-shadow: 0 4px 18px rgba(212, 175, 55, 0.4);
+    letter-spacing: 0.03em;
+}
+
+.btn-start-render:hover {
+    box-shadow: 0 6px 24px rgba(212, 175, 55, 0.7);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   MODAL TIẾN TRÌNH XUẤT VIDEO (PROGRESS MODAL)
+   ========================================================================== */
+.progress-body {
+    padding-top: 5px;
+}
+
+.mini-preview-container {
+    position: relative;
+    width: 100%;
+    height: 175px;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    margin-bottom: 16px;
+}
+
+#export-preview-canvas {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    aspect-ratio: 16 / 9;
+}
+
+.preview-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(14, 18, 22, 0.85);
+    color: var(--gold-primary);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+.progress-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 8px;
+}
+
+#progress-percent-text {
+    color: var(--gold-light);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.render-progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.render-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-primary), #fff3cc, var(--gold-primary));
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+    transition: width 0.15s ease-out;
+}
+
+.render-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 8px 10px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.stat-val {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-top: 3px;
+}
+
+.stat-val.stat-fps {
+    color: #4ade80;
+}
+
+.btn-cancel-render {
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-cancel-render:hover {
+    background: rgba(239, 68, 68, 0.85);
+    color: #ffffff;
+}
+
+.progress-sub-hint {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
 }

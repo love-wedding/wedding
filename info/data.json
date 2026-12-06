@@ -239,9 +239,18 @@
   ],
   "weddingVideos": [
     {
+      "name": "Mẫu Slide Cưới Chiếu Led Tone Trắng Nhẹ Nhàng",
+      "title": "Mẫu Slide Cưới Chiếu Led Tone Trắng Nhẹ Nhàng",
+      "price": "159.000đ",
+      "tag": "new",
+      "image": "./images/video-05.png",
+      "video": "https://youtu.be/NH2EX27jf-U",
+      "type": "mp4"
+    },
+    {
       "name": "Slide trình chiếu màn led 1",
       "title": "Slide Chiếu Led Sang Trọng 1",
-      "price": "189.000đ",
+      "price": "159.000đ",
       "tag": "new",
       "image": "./images/video-1.png",
       "video": "https://hilo.id.vn/web/videos/slide-1.mp4",
@@ -250,7 +259,7 @@
     {
       "name": "Slide trình chiếu màn led 2",
       "title": "Slide Chiếu Led Lãng Mạn 2",
-      "price": "189.000đ",
+      "price": "159.000đ",
       "tag": "best",
       "image": "./images/video-2.png",
       "video": "https://hilo.id.vn/web/videos/slide-2.mp4",
@@ -259,7 +268,7 @@
     {
       "name": "Slide trình chiếu màn led 3",
       "title": "Slide Chiếu Led Hiện Đại 3",
-      "price": "189.000đ",
+      "price": "159.000đ",
       "tag": "new",
       "image": "./images/video-3.png",
       "video": "https://res.cloudinary.com/dkjc7xwox/video/upload/v1769703913/video-3_v3uepb.mp4",

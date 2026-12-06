@@ -1,16 +1,28 @@
 /**
  * LUXURY WEDDING SLIDE ENGINE - 16:9 WIDESCREEN
  * Recreated 100% faithfully to match Download.mp4
+ * Tích hợp công nghệ Render Video Canvas Offline siêu tốc & Tên Khách Mời cá nhân hóa
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    // --- 0. HELPER: ĐỌC TÊN KHÁCH MỜI TỪ URL PARAMETER ---
+    function getGuestNameFromUrl() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('guest') || params.get('name') || params.get('khach') || params.get('to') || '';
+        } catch (e) {
+            return '';
+        }
+    }
+
     // --- 1. DEFAULT CONFIGURATION & COUPLE DATA ---
     const config = {
         groom: 'ANH TÚ',
         bride: 'DIỆU NHI',
         date: '06.06.2026',
         title: "WE'RE GETTING MARRIED",
-        introBg: 'images/862c74c2-dee6-4810-95a8-19c310ba2b9a.jpg', // High-res couple walking on lawn with perfect left-right framing
+        guestName: getGuestNameFromUrl(), // Lấy từ URL parameter (?guest=...)
+        introBg: 'images/minh_hien.jpg', // High-res couple walking on lawn with perfect left-right framing
         slideDuration: 7000, // 7 seconds per slide (industry standard for wedding LED)
         layoutMode: 'ambient', // 'ambient' or 'cover' for subsequent vertical photos
         autoPlay: true,
@@ -22,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'slide-intro',
             type: 'intro',
-            bgImage: 'images/7a6ec418-5ce5-45fa-bf08-a3ddde60d4ed.jpg',
+            bgImage: 'images/JML02353.jpg',
             animation: 'ken-burns-in',
             beamLight: true,
             duration: 8000
@@ -30,9 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'slide-walk',
             type: 'editorial',
-            // Walking hand-in-hand smiling on expansive green lawn
-            bgImage: 'images/7a6ec418-5ce5-45fa-bf08-a3ddde60d4ed.jpg',
-            animation: 'ken-burns-pan-right',
+            bgImage: 'images/JML02353.jpg',
+            animation: 'ken-burns-zoom-slide2',
             beamLight: false,
             editorial: {
                 position: 'bottom-left',
@@ -45,8 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'slide-horizontal-veil',
             type: 'horizontal',
-            // Horizontal wide landscape shot with flowing veil across green nature
-            bgImage: 'images/862c74c2-dee6-4810-95a8-19c310ba2b9a.jpg',
+            bgImage: 'images/cd_cr.jpg',
             animation: 'ken-burns-pan-left',
             beamLight: false,
             editorial: {
@@ -63,8 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'slide-candid-laugh',
             type: 'editorial',
-            // Couple laughing happily outdoors with large flower bouquet
-            bgImage: 'images/dbc83d22-1689-4d88-a0f6-46ccfa8940b2.jpg',
+            bgImage: 'images/JML02197.jpg',
             animation: 'ken-burns-out',
             beamLight: false,
             editorial: {
@@ -76,8 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'slide-intimate-embrace',
             type: 'editorial',
-            // Sweet intimate embrace, eyes closed, pure romantic feeling
-            bgImage: 'images/a3ba2929-caf1-489d-9f10-a055afb96839.jpg',
+            bgImage: 'images/JML02240.jpg',
             animation: 'ken-burns-in',
             beamLight: false,
             topRightAccent: {
@@ -89,10 +97,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'slide-duo',
             type: 'duo',
-            // Duo editorial layout pairing two vertical shots side-by-side
-            leftImage: 'images/b778bc3f-0ffb-4a6f-9c23-2a9d629c9a47.jpg',
-            rightImage: 'images/c0ec2833-5f9c-47be-8eca-db402e8fe4e4.jpg',
-            bgImage: 'images/b778bc3f-0ffb-4a6f-9c23-2a9d629c9a47.jpg',
+            leftImage: 'images/cr.jpg',
+            rightImage: 'images/cd.jpg',
+            bgImage: 'images/minh_hien.jpg',
             animation: 'ken-burns-pan-right',
             beamLight: false,
             centerText: {
@@ -104,8 +111,24 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'slide-studio-portrait',
             type: 'editorial',
-            // Classic bright studio wedding portrait
-            bgImage: 'images/974a7ccd-4088-42be-ab42-c84c9d7d123c.jpg',
+            bgImage: 'images/1795456476613_2224226630148233017_2889830462826046973_a23e94907b8c227f851313fda54c1828.jpg',
+            animation: 'ken-burns-out',
+            beamLight: false,
+            topRightAccent: {
+                script: 'Save the Date',
+                sub: 'ANH TÚ & DIỆU NHI'
+            },
+            editorial: {
+                position: 'bottom-left',
+                title: 'A PROMISE OF A LIFETIME',
+                subtitle: 'FROM THIS DAY FORWARD',
+                tag: '06.06.2026'
+            }
+        },
+        {
+            id: 'test',
+            type: 'editorial',
+            bgImage: 'images/JML01967.jpg',
             animation: 'ken-burns-out',
             beamLight: false,
             topRightAccent: {
@@ -122,8 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 'slide-outro',
             type: 'outro',
-            // Grand finale reception slide
-            bgImage: 'images/070dbca4-20c8-4ca7-a094-69a81bc13caa.jpg',
+            bgImage: 'images/1795456478837_2224226630148233017_2889830462826046973_f2fc7c4c1b8188d870d70a53f1e87d37.jpg',
             animation: 'ken-burns-in',
             beamLight: true,
             duration: 9000
@@ -154,12 +176,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnFullscreen = document.getElementById('btn-fullscreen');
     const iconFsEnter = document.getElementById('icon-fs-enter');
     const iconFsExit = document.getElementById('icon-fs-exit');
+    
+    // Settings Elements
     const btnSettings = document.getElementById('btn-settings');
     const settingsModal = document.getElementById('settings-modal');
     const btnCloseModal = document.getElementById('btn-close-modal');
     const btnSaveSettings = document.getElementById('btn-save-settings');
-
-    // Settings fields
+    const cfgGuest = document.getElementById('cfg-guest');
+    const btnCopyGuestUrl = document.getElementById('btn-copy-guest-url');
     const cfgGroom = document.getElementById('cfg-groom');
     const cfgBride = document.getElementById('cfg-bride');
     const cfgDate = document.getElementById('cfg-date');
@@ -167,6 +191,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const cfgIntroBg = document.getElementById('cfg-intro-bg');
     const cfgDuration = document.getElementById('cfg-duration');
     const cfgLayoutMode = document.getElementById('cfg-layout-mode');
+
+    // Video Export Elements
+    const btnDownloadVideo = document.getElementById('btn-download-video');
+    const exportModal = document.getElementById('export-modal');
+    const btnCloseExportModal = document.getElementById('btn-close-export-modal');
+    const btnStartExport = document.getElementById('btn-start-export');
+    const exportFps = document.getElementById('export-fps');
+    const exportAudio = document.getElementById('export-audio');
+    const exportGuestName = document.getElementById('export-guest-name');
+    const exportProgressModal = document.getElementById('export-progress-modal');
+    const progressModalTitle = document.getElementById('progress-modal-title');
+    const exportPreviewCanvas = document.getElementById('export-preview-canvas');
+    const previewCtx = exportPreviewCanvas.getContext('2d');
+    const progressStatusText = document.getElementById('progress-status-text');
+    const progressPercentText = document.getElementById('progress-percent-text');
+    const renderProgressFill = document.getElementById('render-progress-fill');
+    const statFrames = document.getElementById('stat-frames');
+    const statFps = document.getElementById('stat-fps');
+    const statEta = document.getElementById('stat-eta');
+    const btnCancelExport = document.getElementById('btn-cancel-export');
+
+    // Video Exporter Instance
+    const videoExporter = new window.WeddingVideoExporter();
 
     // State Variables
     let currentSlideIndex = 0;
@@ -191,6 +238,15 @@ document.addEventListener('DOMContentLoaded', () => {
             // Slide 1: Exact Intro recreation matching Download.mp4
             if (slide.type === 'intro') {
                 const introImage = config.introBg || slide.bgImage;
+                
+                // Khách mời badge nếu có
+                const guestBadgeHtml = config.guestName ? `
+                    <div class="intro-guest-badge">
+                        <span class="guest-label">Kính mời:</span>
+                        <span class="guest-name">${config.guestName}</span>
+                    </div>
+                ` : '';
+
                 innerHTML += `
                     <img src="${introImage}" class="slide-bg-ambient" alt="Background Blur">
                     <div class="slide-main-wrapper mode-intro">
@@ -210,6 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="name-bride">${config.bride}</div>
                         </div>
                         <div class="intro-date">${config.date}</div>
+                        ${guestBadgeHtml}
                     </div>
                 `;
             } else if (slide.type === 'duo') {
@@ -230,6 +287,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 `;
             } else if (slide.type === 'outro') {
+                const guestThanksHtml = config.guestName ? `
+                    <div class="outro-guest-thanks">Trân trọng cảm ơn <span>${config.guestName}</span> đã đến chung vui cùng gia đình chúng tôi!</div>
+                ` : `
+                    <div class="outro-sub">CẢM ƠN QUÝ KHÁCH ĐÃ ĐẾN CHUNG VUI CÙNG GIA ĐÌNH CHÚNG TÔI</div>
+                `;
+
                 innerHTML += `
                     <div class="slide-main-wrapper mode-cover">
                         <img src="${slide.bgImage}" class="slide-main-image ${slide.animation}" alt="Wedding Photo">
@@ -239,7 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="outro-thankyou">Thank You!</div>
                         <div class="outro-names">${config.groom} &amp; ${config.bride}</div>
                         <div class="outro-tag">${config.date}</div>
-                        <div class="outro-sub">CẢM ƠN QUÝ KHÁCH ĐÃ ĐẾN CHUNG VUI CÙNG GIA ĐÌNH CHÚNG TÔI</div>
+                        ${guestThanksHtml}
                     </div>
                 `;
             } else {
@@ -342,14 +405,6 @@ document.addEventListener('DOMContentLoaded', () => {
             whiteFlash.style.animation = 'flashFadeOut 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards';
         }
 
-        // Update beam light intensity
-        const currentData = slidesData[currentSlideIndex];
-        if (currentData.beamLight) {
-            lightingBeam.classList.remove('dimmed');
-        } else {
-            lightingBeam.classList.add('dimmed');
-        }
-
         // Update dots
         dots.forEach((dot, idx) => {
             dot.classList.toggle('active', idx === currentSlideIndex);
@@ -418,6 +473,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             clearTimeout(slideTimer);
             clearInterval(progressInterval);
+            if (!audio.paused) {
+                audio.pause();
+            }
         }
     }
 
@@ -476,7 +534,9 @@ document.addEventListener('DOMContentLoaded', () => {
         clearTimeout(idleTimer);
 
         idleTimer = setTimeout(() => {
-            if (!settingsModal.classList.contains('active')) {
+            if (!settingsModal.classList.contains('active') && 
+                !exportModal.classList.contains('active') && 
+                !exportProgressModal.classList.contains('active')) {
                 stageControls.classList.remove('visible');
                 if (isPlaying) {
                     stageViewport.classList.add('cursor-hidden');
@@ -521,17 +581,24 @@ document.addEventListener('DOMContentLoaded', () => {
             case 'S':
                 openSettings();
                 break;
+            case 'e':
+            case 'E':
+            case 'd':
+            case 'D':
+                openExportModal();
+                break;
             case 'r':
             case 'R':
                 showSlide(0);
                 break;
             case 'Escape':
                 closeSettings();
+                closeExportModal();
                 break;
         }
     });
 
-    // Touch swipe & click navigation
+    // Touch swipe navigation
     let touchStartX = 0;
     stageViewport.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
@@ -610,6 +677,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 11. SETTINGS MODAL & LIVE UPDATES ---
     function openSettings() {
+        cfgGuest.value = config.guestName || '';
         cfgGroom.value = config.groom;
         cfgBride.value = config.bride;
         cfgDate.value = config.date;
@@ -626,6 +694,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function saveSettings() {
+        config.guestName = cfgGuest.value.trim();
         config.groom = cfgGroom.value.trim().toUpperCase() || 'ANH TÚ';
         config.bride = cfgBride.value.trim().toUpperCase() || 'DIỆU NHI';
         config.date = cfgDate.value.trim() || '06.06.2026';
@@ -633,6 +702,17 @@ document.addEventListener('DOMContentLoaded', () => {
         config.introBg = cfgIntroBg.value;
         config.slideDuration = parseInt(cfgDuration.value, 10);
         config.layoutMode = cfgLayoutMode.value;
+
+        // Cập nhật URL parameter mà không tải lại trang
+        try {
+            const url = new URL(window.location.href);
+            if (config.guestName) {
+                url.searchParams.set('guest', config.guestName);
+            } else {
+                url.searchParams.delete('guest');
+            }
+            window.history.replaceState({}, '', url.toString());
+        } catch (e) {}
 
         // Re-render slides
         const currentIndex = currentSlideIndex;
@@ -645,7 +725,125 @@ document.addEventListener('DOMContentLoaded', () => {
     btnCloseModal.addEventListener('click', closeSettings);
     btnSaveSettings.addEventListener('click', saveSettings);
 
-    // --- 12. INITIALIZATION & AUDIO PROMPT ---
+    // Sao chép link mời cá nhân hóa kèm ?guest=...
+    btnCopyGuestUrl.addEventListener('click', () => {
+        const guestVal = cfgGuest.value.trim();
+        const url = new URL(window.location.href);
+        if (guestVal) {
+            url.searchParams.set('guest', guestVal);
+        } else {
+            url.searchParams.delete('guest');
+        }
+
+        navigator.clipboard.writeText(url.toString()).then(() => {
+            const oldText = btnCopyGuestUrl.textContent;
+            btnCopyGuestUrl.textContent = 'Đã chép!';
+            btnCopyGuestUrl.style.background = '#4ade80';
+            btnCopyGuestUrl.style.color = '#000';
+            setTimeout(() => {
+                btnCopyGuestUrl.textContent = oldText;
+                btnCopyGuestUrl.style.background = '';
+                btnCopyGuestUrl.style.color = '';
+            }, 2000);
+        }).catch(() => {
+            prompt('Liên kết thiệp mời của bạn:', url.toString());
+        });
+    });
+
+    // --- 12. VIDEO EXPORT MODAL & FAST OFFLINE ENGINE ---
+    function openExportModal() {
+        if (isPlaying) {
+            togglePlayPause(); // Tạm dừng chiếu khi mở xuất video
+        }
+        exportGuestName.value = config.guestName || '';
+        exportModal.classList.add('active');
+    }
+
+    function closeExportModal() {
+        exportModal.classList.remove('active');
+    }
+
+    btnDownloadVideo.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openExportModal();
+    });
+
+    btnCloseExportModal.addEventListener('click', closeExportModal);
+
+    // Xử lý bắt đầu xuất video
+    btnStartExport.addEventListener('click', async () => {
+        const selectedRes = document.querySelector('input[name="export-res"]:checked')?.value || '1080p';
+        const selectedFps = exportFps.value;
+        const includeAudio = exportAudio.value === 'yes';
+        const guestNameVal = exportGuestName.value.trim();
+
+        closeExportModal();
+
+        // Mở Progress Modal
+        exportProgressModal.classList.add('active');
+        progressModalTitle.textContent = `Đang Render Video MP4 (${selectedRes.toUpperCase()})...`;
+        progressStatusText.textContent = 'Đang khởi động công nghệ GPU Offline Frame-by-Frame...';
+        progressPercentText.textContent = '0%';
+        renderProgressFill.style.width = '0%';
+        statFrames.textContent = '0 / 0';
+        statFps.textContent = '-- FPS';
+        statEta.textContent = 'Đang ước tính...';
+
+        await videoExporter.exportVideo({
+            slidesData: slidesData,
+            config: config,
+            options: {
+                resolution: selectedRes,
+                fps: selectedFps,
+                includeAudio: includeAudio,
+                guestName: guestNameVal
+            },
+            onProgress: (info) => {
+                progressPercentText.textContent = `${info.percent}%`;
+                renderProgressFill.style.width = `${info.percent}%`;
+                progressStatusText.textContent = info.text;
+
+                if (info.frame && info.totalFrames) {
+                    statFrames.textContent = `${info.frame} / ${info.totalFrames}`;
+                }
+                if (info.fps) {
+                    statFps.textContent = `~${info.fps} FPS`;
+                }
+                if (typeof info.eta === 'number') {
+                    statEta.textContent = info.eta > 60 ? `~${Math.ceil(info.eta / 60)} phút` : `~${info.eta} giây`;
+                }
+
+                // Cập nhật khung hình Preview trực tiếp
+                if (info.previewCanvas) {
+                    previewCtx.drawImage(info.previewCanvas, 0, 0, exportPreviewCanvas.width, exportPreviewCanvas.height);
+                }
+            },
+            onComplete: (res) => {
+                progressModalTitle.textContent = '✅ Xuất Video Thành Công!';
+                progressStatusText.textContent = `Tệp ${res.fileName} (${res.resolution}) đã được tải về máy!`;
+                progressPercentText.textContent = '100%';
+                renderProgressFill.style.width = '100%';
+                statEta.textContent = 'Hoàn tất!';
+
+                setTimeout(() => {
+                    exportProgressModal.classList.remove('active');
+                }, 2800);
+            },
+            onError: (err) => {
+                progressModalTitle.textContent = '⚠️ Thông Báo Quá Trình Xuất';
+                progressStatusText.textContent = err.message || 'Có lỗi xảy ra trong quá trình xuất video.';
+                alert('Thông báo: ' + err.message);
+                exportProgressModal.classList.remove('active');
+            }
+        });
+    });
+
+    btnCancelExport.addEventListener('click', () => {
+        videoExporter.cancel();
+        exportProgressModal.classList.remove('active');
+    });
+
+    // --- 13. INITIALIZATION & AUDIO PROMPT ---
     function startPlaying() {
         if (!isPlaying) {
             isPlaying = true;
