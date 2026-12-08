@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://fonts.googleapis.com/css?family=Open+Sans:300,400,600",
+    "error": "Failed to fetch"
+  },
+  {
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+    "error": "Failed to fetch"
+  }
+]
