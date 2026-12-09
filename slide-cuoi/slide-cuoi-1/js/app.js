@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let slideTimer = null;
     let progressInterval = null;
     let progressStartTime = 0;
-    let isPlaying = false;
+    let isPlaying = true;
     let idleTimer = null;
 
     // --- 4. RENDER SLIDES HTML ---
@@ -690,9 +690,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Initial render & immediate display of Slide 1
-    renderSlides();
-    setupAudio();
-    initParticles();
-    showSlide(0);
-    resetControlsTimer();
+    // renderSlides();
+    // setupAudio();
+    // initParticles();
+    // showSlide(0);
+    // resetControlsTimer();
+    // Initial render & AUTO START
+renderSlides();
+setupAudio();
+initParticles();
+showSlide(0);
+
+// Tự động bắt đầu slideshow khi mở trang
+startPlaying();
+
+resetControlsTimer();
 });

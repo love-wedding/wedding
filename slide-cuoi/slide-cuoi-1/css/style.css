@@ -1009,3 +1009,32 @@ body {
 .lighting-beam {
     display: none !important;
 }
+
+/* =========================================
+   ẨN TOÀN BỘ THANH CÔNG CỤ PHÍA DƯỚI
+   ========================================= */
+
+/* Ẩn thanh điều khiển slide */
+#stage-controls,
+.stage-controls {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Ẩn nút chạm để phát nhạc */
+#audio-prompt-pill,
+.audio-prompt-pill {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Ẩn các nút điều khiển liên quan */
+#btn-prev,
+#btn-next,
+#btn-play-pause {
+    display: none !important;
+}
