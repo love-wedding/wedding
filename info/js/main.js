@@ -37,13 +37,35 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
+   0. YOUTUBE HELPERS
+   ========================================================================== */
+
+// Lấy ID video từ mọi dạng link YouTube
+function getYoutubeId(url) {
+    if (!url) return null;
+    const regex = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
+    const match = url.match(regex);
+    return match ? match[1] : null;
+}
+
+// Kiểm tra link có phải YouTube không
+function isYoutubeUrl(url) {
+    return getYoutubeId(url) !== null;
+}
+
+// Mã hóa object để nhét vào thuộc tính onclick (xử lý cả dấu nháy ')
+function encodeItemForAttr(item) {
+    return encodeURIComponent(JSON.stringify(item)).replace(/'/g, '%27');
+}
+
+/* ==========================================================================
    1. GUEST NAME URL PARAMETER PERSONALIZATION
    ========================================================================== */
 function checkGuestUrlParam() {
     const urlParams = new URLSearchParams(window.location.search);
-    const guestParam = urlParams.get('u') || 
-                       urlParams.get('to') || 
-                       urlParams.get('name') || 
+    const guestParam = urlParams.get('u') ||
+                       urlParams.get('to') ||
+                       urlParams.get('name') ||
                        urlParams.get('guest') ||
                        urlParams.get('khach');
 
@@ -51,7 +73,7 @@ function checkGuestUrlParam() {
         state.guestName = guestParam.trim();
         const greetingBar = document.getElementById('guestGreetingBar');
         const guestNameEl = document.getElementById('guestGreetingName');
-        
+
         if (greetingBar && guestNameEl) {
             guestNameEl.textContent = state.guestName;
             greetingBar.classList.add('show');
@@ -126,7 +148,6 @@ function updateTabCounters() {
 /* ==========================================================================
    3. CATALOG RENDERING & FILTERING
    ========================================================================== */
-
 function renderCatalog() {
     const grid = document.getElementById('catalogCardsGrid');
     const resultsSummary = document.getElementById('resultsSummary');
@@ -139,7 +160,6 @@ function renderCatalog() {
 
     // Adjust grid classes for different layouts
     grid.className = 'cards-grid';
-
     if (isVideo) {
         grid.classList.add('grid-video');
     } else if (isInvitation) {
@@ -150,17 +170,17 @@ function renderCatalog() {
 
     // Filter items based on sub-tag and search query
     const filtered = currentList.filter(item => {
+        // Tag filter
         if (state.activeTag !== 'all') {
             if (item.tag !== state.activeTag) return false;
         }
 
+        // Search filter
         if (state.searchQuery.trim() !== '') {
             const query = state.searchQuery.toLowerCase().trim();
-
             const nameMatch = (item.name || '').toLowerCase().includes(query);
             const titleMatch = (item.title || '').toLowerCase().includes(query);
             const idMatch = (item.id || '').toLowerCase().includes(query);
-
             if (!nameMatch && !idMatch && !titleMatch) return false;
         }
 
@@ -169,30 +189,23 @@ function renderCatalog() {
 
     // Update Summary Text
     if (resultsSummary) {
-        resultsSummary.textContent =
-            `Hiển thị ${filtered.length} mẫu thiết kế phù hợp`;
+        resultsSummary.textContent = `Hiển thị ${filtered.length} mẫu thiết kế phù hợp`;
     }
 
-    // Render Empty State
+    // Render Empty State if no items found
     if (filtered.length === 0) {
-        let emptyDesc =
-            'Hiện chưa có mẫu nào trong danh mục này hoặc không khớp với từ khóa tìm kiếm.';
-
+        let emptyDesc = 'Hiện chưa có mẫu nào trong danh mục này hoặc không khớp với từ khóa tìm kiếm.';
         if (state.activeCategory === 'birthdayCards') {
-            emptyDesc =
-                'Mẫu thiệp sinh nhật & sự kiện đang được cập nhật thiết kế mới. Vui lòng liên hệ Zalo để được thiết kế riêng!';
+            emptyDesc = 'Mẫu thiệp sinh nhật & sự kiện đang được cập nhật thiết kế mới. Vui lòng liên hệ Zalo để được thiết kế riêng!';
         }
 
         grid.innerHTML = `
             <div class="catalog-empty-box">
-                <div class="empty-icon">
-                    <i class="fa-regular fa-folder-open"></i>
-                </div>
+                <div class="empty-icon"><i class="fa-regular fa-folder-open"></i></div>
                 <h3 class="empty-title">Không tìm thấy mẫu phù hợp</h3>
                 <p class="empty-desc">${emptyDesc}</p>
             </div>
         `;
-
         return;
     }
 
@@ -200,137 +213,68 @@ function renderCatalog() {
     grid.innerHTML = filtered.map((item, idx) => {
         const badgeHtml = getBadgeHtml(item.tag);
         const itemUrl = getPersonalizedUrl(item.url || '#');
+        const zaloOrderUrl = `https://zalo.me/${ZALO_PHONE}?text=${encodeURIComponent('Xin chào, mình muốn tư vấn và đặt mẫu: ' + item.name + ' (' + (item.price || '') + ')')}`;
 
-        const zaloOrderUrl =
-            `https://zalo.me/${ZALO_PHONE}?text=${encodeURIComponent(
-                'Xin chào, mình muốn tư vấn và đặt mẫu: ' +
-                item.name + ' (' + (item.price || '') + ')'
-            )}`;
-
-        // Description HTML
-        const descriptionHtml = item.description
-            ? `<p class="card-description">${item.description}</p>`
-            : '';
-
-        // VIDEO CARD
         if (isVideo) {
+            const itemAttr = encodeItemForAttr(item);
             return `
                 <div class="wedding-card video-card" data-index="${idx}">
-                    <div class="card-media"
-                         onclick="openVideoModal('${encodeURIComponent(JSON.stringify(item))}')">
-
+                    <div class="card-media" onclick="openVideoModal('${itemAttr}')">
                         ${badgeHtml}
-
-                        <img src="${item.image}"
-                             alt="${item.name}"
-                             loading="lazy"
-                             onerror="this.src='./images/video-1.png'">
-
+                        <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='./images/video-1.png'">
                         <div class="video-play-indicator">
                             <i class="fa-solid fa-play"></i>
                         </div>
                     </div>
-
                     <div class="card-details">
-
                         <div class="card-title-row">
                             <h3 class="card-name">${item.name}</h3>
-                            <span class="card-price-pill">
-                                ${item.price || 'Liên hệ'}
-                            </span>
+                            <span class="card-price-pill">${item.price || 'Liên hệ'}</span>
                         </div>
-
-                        ${descriptionHtml}
-
                         <div class="card-actions-row">
-                            <button class="btn-card-view"
-                                    onclick="openVideoModal('${encodeURIComponent(JSON.stringify(item))}')">
-                                <i class="fa-solid fa-play"></i>
-                                Xem video
+                            <button class="btn-card-view" onclick="openVideoModal('${itemAttr}')">
+                                <i class="fa-solid fa-play"></i> Xem video
                             </button>
-
-                            <a class="btn-card-order"
-                               href="${zaloOrderUrl}"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               title="Đặt video này qua Zalo">
+                            <a class="btn-card-order" href="${zaloOrderUrl}" target="_blank" rel="noopener noreferrer" title="Đặt video này qua Zalo">
                                 <i class="fa-solid fa-comment-dots"></i>
                             </a>
                         </div>
-
                     </div>
                 </div>
             `;
         }
 
-        // IMAGE FALLBACK
-        const fallbackImg = isBirthday
-            ? './images/happy-1.png'
-            : (isInvitation
-                ? './images/thiep-14.png'
-                : './images/thiep-20.png');
+        const fallbackImg = isBirthday ? './images/happy-1.png' : (isInvitation ? './images/thiep-14.png' : './images/thiep-20.png');
 
-        // WEDDING / INVITATION / BIRTHDAY CARD
         return `
             <div class="wedding-card" data-index="${idx}">
-
                 <div class="card-media">
                     ${badgeHtml}
-
-                    <img src="${item.image}"
-                         alt="${item.name}"
-                         loading="lazy"
-                         onerror="this.src='${fallbackImg}'">
-
+                    <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='${fallbackImg}'">
                     <div class="card-media-overlay">
-                        <a href="${itemUrl}"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn-preview-circle"
-                           title="Xem demo trực tiếp">
+                        <a href="${itemUrl}" target="_blank" rel="noopener noreferrer" class="btn-preview-circle" title="Xem demo trực tiếp">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
                     </div>
                 </div>
-
                 <div class="card-details">
-
                     <div class="card-title-row">
                         <h3 class="card-name">${item.name}</h3>
-
-                        <span class="card-price-pill">
-                            ${item.price || '139.000đ'}
-                        </span>
+                        <span class="card-price-pill">${item.price || '139.000đ'}</span>
                     </div>
-
-                    ${descriptionHtml}
-
                     <div class="card-actions-row">
-
-                        <a href="${itemUrl}"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn-card-view"
-                           title="Xem bản mẫu gốc">
-                            <i class="fa-regular fa-eye"></i>
-                            Demo
+                        <a href="${itemUrl}" target="_blank" rel="noopener noreferrer" class="btn-card-view" title="Xem bản mẫu gốc">
+                            <i class="fa-regular fa-eye"></i> Demo
                         </a>
-
-                        <a class="btn-card-order"
-                           href="${zaloOrderUrl}"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           title="Đặt mẫu này qua Zalo">
+                        <a class="btn-card-order" href="${zaloOrderUrl}" target="_blank" rel="noopener noreferrer" title="Đặt mẫu này qua Zalo">
                             <i class="fa-solid fa-comment-dots"></i>
                         </a>
-
                     </div>
                 </div>
             </div>
         `;
     }).join('');
 }
-
 
 function getBadgeHtml(tag) {
     if (!tag) return '';
@@ -348,15 +292,6 @@ function getBadgeHtml(tag) {
    ========================================================================== */
 function setupEventListeners() {
     // Category Tabs Switching
-    // document.querySelectorAll('.tab-btn').forEach(btn => {
-    //     btn.addEventListener('click', () => {
-    //         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    //         btn.classList.add('active');
-    //         state.activeCategory = btn.dataset.tab;
-    //         renderCatalog();
-    //     });
-    // });
-        // Category Tabs Switching
     document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -464,8 +399,8 @@ function setupEventListeners() {
                 canvas.style.display = state.petalsEnabled ? 'block' : 'none';
             }
             petalsToggle.title = state.petalsEnabled ? 'Tắt hiệu ứng hoa rơi' : 'Bật hiệu ứng hoa rơi';
-            petalsToggle.innerHTML = state.petalsEnabled 
-                ? '<i class="fa-solid fa-leaf"></i>' 
+            petalsToggle.innerHTML = state.petalsEnabled
+                ? '<i class="fa-solid fa-leaf"></i>'
                 : '<i class="fa-solid fa-eye-slash"></i>';
         });
     }
@@ -480,7 +415,7 @@ function setupEventListeners() {
 }
 
 /* ==========================================================================
-   5. VIDEO MODAL LIGHTBOX
+   5. VIDEO MODAL LIGHTBOX (MP4 + YOUTUBE)
    ========================================================================== */
 window.openVideoModal = function (itemString) {
     let item;
@@ -509,18 +444,23 @@ window.openVideoModal = function (itemString) {
 
     // Reset media
     videoPlayer.pause();
-    videoPlayer.src = '';
+    videoPlayer.removeAttribute('src');
+    videoPlayer.load();
     videoPlayer.style.display = 'none';
     youtubePlayer.src = '';
     youtubePlayer.style.display = 'none';
 
-    if (item.type === 'mp4') {
+    const ytId = getYoutubeId(item.video);
+
+    if (ytId) {
+        // Link YouTube -> đưa vào iframe dạng embed
+        youtubePlayer.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1`;
+        youtubePlayer.style.display = 'block';
+    } else {
+        // Còn lại coi là file mp4
         videoPlayer.src = item.video;
         videoPlayer.style.display = 'block';
         videoPlayer.play().catch(e => console.log('Autoplay prevented:', e));
-    } else if (item.type === 'youtube') {
-        youtubePlayer.src = item.video.includes('?') ? `${item.video}&autoplay=1` : `${item.video}?autoplay=1`;
-        youtubePlayer.style.display = 'block';
     }
 
     modal.classList.add('active');
@@ -535,7 +475,8 @@ window.closeVideoModal = function () {
     if (modal) modal.classList.remove('active');
     if (videoPlayer) {
         videoPlayer.pause();
-        videoPlayer.src = '';
+        videoPlayer.removeAttribute('src');
+        videoPlayer.load();
     }
     if (youtubePlayer) {
         youtubePlayer.src = '';
@@ -656,5 +597,3 @@ function initPetalsCanvas() {
 
     animate();
 }
-
-

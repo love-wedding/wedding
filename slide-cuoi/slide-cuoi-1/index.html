@@ -77,7 +77,7 @@
                             <path d="M9 18l6-6-6-6"/>
                         </svg>
                     </button>
-                    <span id="slide-counter" class="slide-counter">01 / 08</span>
+                    <span id="slide-counter" class="slide-counter">01 / 09</span>
                 </div>
 
                 <div class="controls-center">
@@ -98,6 +98,15 @@
                         </svg>
                     </button>
                     <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.9" title="Âm lượng nhạc">
+
+                    <!-- Download / Export Video Button -->
+                    <button id="btn-download-video" class="ctrl-btn btn-export-highlight" title="Xuất / Tải Video MP4 siêu tốc (E)">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                    </button>
 
                     <!-- Settings Button -->
                     <button id="btn-settings" class="ctrl-btn" title="Cài đặt thông tin (S)">
@@ -128,6 +137,14 @@
                     </div>
                     <div class="modal-body">
                         <div class="form-group">
+                            <label>Tên Khách Mời (Tự động nhận từ URL parameter ?guest=...):</label>
+                            <div class="guest-input-group">
+                                <input type="text" id="cfg-guest" placeholder="VD: Anh Hoàng, Gia Đình Bác Ba...">
+                                <button type="button" id="btn-copy-guest-url" class="btn-copy-url" title="Sao chép liên kết có tên khách mời">Copy Link</button>
+                            </div>
+                            <small class="form-hint">Mẹo: Bạn có thể gửi link kèm <code style="color: var(--gold-light);">?guest=Tên+Khách</code> cho từng vị khách để cá nhân hóa lời mời.</small>
+                        </div>
+                        <div class="form-group">
                             <label>Tên Chú Rể (Groom):</label>
                             <input type="text" id="cfg-groom" value="ANH TÚ">
                         </div>
@@ -146,11 +163,10 @@
                         <div class="form-group">
                             <label>Ảnh Nền Slide Mở Đầu (Slide 1):</label>
                             <select id="cfg-intro-bg">
-                                <option value="images/7a6ec418-5ce5-45fa-bf08-a3ddde60d4ed.jpg" selected>Ảnh Cặp Đôi Đi Dạo Sân Cỏ (Khuyên dùng - Chuẩn bố cục)</option>
-                                <option value="images/070dbca4-20c8-4ca7-a094-69a81bc13caa.jpg">Ảnh Đứng Toàn Thân Khăn Voan Dài</option>
-                                <option value="images/dbc83d22-1689-4d88-a0f6-46ccfa8940b2.jpg">Ảnh Nắm Tay Cười Rạng Rỡ</option>
-                                <option value="images/862c74c2-dee6-4810-95a8-19c310ba2b9a.jpg">Ảnh Ngang Voan Bay Ngoại Cảnh</option>
-                                <option value="images/974a7ccd-4088-42be-ab42-c84c9d7d123c.jpg">Ảnh Studio Trang Trọng</option>
+                                <option value="images/minh_hien.jpg" selected>Ảnh Cặp Đôi Đi Dạo Sân Cỏ (Khuyên dùng - Chuẩn bố cục)</option>
+                                <option value="images/JML02353.jpg">Ảnh Nắm Tay Cười Rạng Rỡ</option>
+                                <option value="images/cd_cr.jpg">Ảnh Ngang Voan Bay Ngoại Cảnh</option>
+                                <option value="images/JML02197.jpg">Ảnh Cười Tự Nhiên Ngoài Trời</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -175,10 +191,149 @@
                 </div>
             </div>
 
+            <!-- Video Export Configuration Modal -->
+            <div id="export-modal" class="settings-modal">
+                <div class="modal-card modal-export-card">
+                    <div class="modal-header">
+                        <h2>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 6px; color: var(--gold-primary);">
+                                <polygon points="23 7 16 12 23 17 23 7"/>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                            Xuất Video Slide Cưới (Offline Fast Render)
+                        </h2>
+                        <button id="btn-close-export-modal" class="btn-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- High Speed Notice Banner -->
+                        <div class="export-note-banner">
+                            <span class="bolt-icon">⚡</span>
+                            <div>
+                                <strong>Tối ưu tốc độ cao:</strong> Render trực tiếp từng frame qua GPU Canvas (không phải quay màn hình), tốc độ gấp 4x - 10x thời gian thực, không giật lag, sắc nét 100%.
+                            </div>
+                        </div>
+
+                        <!-- Resolution Selector -->
+                        <div class="form-group">
+                            <label>Chọn chất lượng &amp; độ phân giải video:</label>
+                            <div class="radio-preset-group">
+                                <label class="radio-preset">
+                                    <input type="radio" name="export-res" value="1080p" checked>
+                                    <div class="preset-box">
+                                        <span class="preset-title">1080p Full HD</span>
+                                        <span class="preset-desc">1920 x 1080 • Chuẩn LED &amp; TV</span>
+                                    </div>
+                                </label>
+                                <label class="radio-preset">
+                                    <input type="radio" name="export-res" value="720p">
+                                    <div class="preset-box">
+                                        <span class="preset-title">720p HD</span>
+                                        <span class="preset-desc">1280 x 720 • Xuất siêu nhanh</span>
+                                    </div>
+                                </label>
+                                <label class="radio-preset">
+                                    <input type="radio" name="export-res" value="2k">
+                                    <div class="preset-box">
+                                        <span class="preset-title">2K Quad HD</span>
+                                        <span class="preset-desc">2560 x 1440 • Siêu nét LED lớn</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- FPS & Audio settings -->
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label>Tốc độ khung hình (FPS):</label>
+                                <select id="export-fps">
+                                    <option value="30" selected>30 FPS (Mượt mà, xuất nhanh nhất)</option>
+                                    <option value="60">60 FPS (Siêu mượt điện ảnh)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Âm thanh nền (Audio):</label>
+                                <select id="export-audio">
+                                    <option value="yes" selected>Kèm nhạc nền (music.mp3)</option>
+                                    <option value="no">Không có nhạc (Chỉ video)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Guest Name personalization for video -->
+                        <div class="form-group">
+                            <label>Tên khách mời in lên video (Tuỳ chọn cá nhân hóa):</label>
+                            <input type="text" id="export-guest-name" placeholder="Để trống nếu là bản chiếu chung đại trà">
+                            <small class="form-hint">Nếu nhập tên, video sẽ có huy hiệu trân trọng kính mời khách ở Slide 1 và Slide Cảm Ơn.</small>
+                        </div>
+
+                        <div class="export-tech-specs" id="export-specs-info">
+                            <span>Định dạng: MP4 (H.264 / AVC) • Chuẩn 16:9 • Tăng tốc phần cứng GPU</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="btn-start-export" class="btn-save btn-start-render">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 6px;">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            Bắt Đầu Xuất Video MP4
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Export Progress Modal -->
+            <div id="export-progress-modal" class="settings-modal">
+                <div class="modal-card modal-progress-card">
+                    <div class="modal-header">
+                        <h2 id="progress-modal-title">Đang Render Video MP4...</h2>
+                    </div>
+                    <div class="modal-body progress-body">
+                        <!-- Mini Preview Box -->
+                        <div class="mini-preview-container">
+                            <canvas id="export-preview-canvas" width="480" height="270"></canvas>
+                            <div class="preview-badge">LIVE GPU PREVIEW</div>
+                        </div>
+
+                        <!-- Progress status text -->
+                        <div class="progress-status-row">
+                            <span id="progress-status-text">Đang khởi tạo engine...</span>
+                            <span id="progress-percent-text">0%</span>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="render-progress-track">
+                            <div id="render-progress-fill" class="render-progress-fill"></div>
+                        </div>
+
+                        <!-- Stats grid -->
+                        <div class="render-stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Khung hình (Frames)</span>
+                                <span class="stat-val" id="stat-frames">0 / 0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Tốc độ Render</span>
+                                <span class="stat-val stat-fps" id="stat-fps">-- FPS</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Thời gian còn lại</span>
+                                <span class="stat-val" id="stat-eta">Đang tính...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="justify-content: space-between; align-items: center;">
+                        <span class="progress-sub-hint">⚡ Đang kết xuất trực tiếp bằng GPU, vui lòng giữ màn hình này</span>
+                        <button id="btn-cancel-export" class="btn-cancel-render">Hủy Xuất</button>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
-    <!-- Application Script -->
+    <!-- Application Scripts -->
+    <script src="js/mp4-muxer.min.js"></script>
+    <script src="js/video-exporter.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
