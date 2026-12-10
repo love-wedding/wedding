@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kho Mẫu Thiệp &amp; Video Cưới | Love Wedding</title>
+    <meta name="description" content="Khám phá toàn bộ bộ sưu tập thiệp cưới online, thiệp báo cưới 2 mặt, video cưới và slide trình chiếu màn hình LED tại Love Wedding.">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="catalog-page">
+
+    <!-- Canvas Hiệu Ứng Hoa Rơi Lãng Mạn -->
+    <canvas id="petalsCanvas"></canvas>
+
+    <!-- Banner Chào Mừng Cá Nhân Hóa -->
+    <div id="guestGreetingBar" class="guest-greeting-bar">
+        <i class="fa-solid fa-heart"></i>
+        <span>Kính mời <span id="guestGreetingName" class="guest-name-highlight">Quý Khách</span> cùng khám phá trọn bộ mẫu thiệp cưới lãng mạn &amp; đẳng cấp nhất!</span>
+        <i class="fa-solid fa-heart"></i>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="./index.html" class="nav-brand">
+                <img src="https://hilo.id.vn/images/logo.png" alt="Love Wedding Logo" class="nav-logo" onerror="this.src='./images/thiep-20.png'">
+                <div class="nav-brand-text">
+                    <span class="nav-title">LOVE WEDDING</span>
+                    <span class="nav-subtitle">Thiệp Cưới Online</span>
+                </div>
+            </a>
+
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="./index.html#hero" class="nav-link">Trang Chủ</a></li>
+                    <li><a href="./index.html#catalog" class="nav-link">Mẫu Nổi Bật</a></li>
+                    <li><a href="./catalog.html" class="nav-link active">Kho Mẫu &amp; Video</a></li>
+                    <li><a href="./slide-studio.html" class="nav-link">Quản Lý Slide</a></li>
+                    <li><a href="./index.html#pricing" class="nav-link">Bảng Giá</a></li>
+                    <li><a href="./index.html#process" class="nav-link">Quy Trình</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="https://zalo.me/0326677811" target="_blank" rel="noopener noreferrer" class="btn-nav-cta">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <span>Tư Vấn Zalo</span>
+                </a>
+                <button class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- CATALOG PAGE HERO -->
+        <section class="catalog-page-hero">
+            <div class="container">
+                <div class="catalog-hero-top" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <a href="./index.html" class="btn-back-home">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Quay lại Trang Chủ</span>
+                    </a>
+                    <a href="./slide-studio.html" class="btn-back-home" style="border-color: var(--border-gold); color: #5b1922;">
+                        <i class="fa-solid fa-film"></i>
+                        <span>Mở Trình Quản Lý Slide &amp; Xuất MP4</span>
+                    </a>
+                </div>
+                <div class="section-header" style="margin-bottom: 32px;">
+                    <span class="section-tag">Kho Giao Diện Đầy Đủ</span>
+                    <h1 class="section-title">Tất Cả Mẫu Thiệp &amp; Video Cưới</h1>
+                    <p class="section-desc">Khám phá trọn bộ thiết kế thiệp cưới điện tử, thiệp báo cưới 2 mặt, video cưới và slide trình chiếu màn hình LED.</p>
+                    <div class="ornament-line">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FULL CATALOG SECTION -->
+        <section class="catalog-section catalog-page-section" id="all-catalog">
+            <div class="container">
+                <!-- Catalog Filter Controls -->
+                <div class="catalog-controls">
+                    <!-- Main Category Tabs -->
+                    <div class="main-tabs-wrap">
+                        <button class="tab-btn active" data-tab="weddingCards">
+                            <i class="fa-solid fa-heart"></i>
+                            <span>Thiệp Cưới Điện Tử</span>
+                            <span class="tab-count">0</span>
+                        </button>
+                        <button class="tab-btn" data-tab="invitationCards">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <span>Thiệp Báo Cưới 2 Mặt</span>
+                            <span class="tab-count">0</span>
+                        </button>
+                        <button class="tab-btn" data-tab="weddingVideos">
+                            <i class="fa-solid fa-video"></i>
+                            <span>Video &amp; Slide Chiếu LED</span>
+                            <span class="tab-count">0</span>
+                        </button>
+                        <button class="tab-btn" data-tab="birthdayCards">
+                            <i class="fa-solid fa-cake-candles"></i>
+                            <span>Thiệp Sinh Nhật / Sự Kiện</span>
+                            <span class="tab-count">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Sub Toolbar (Search & Tag Filter) -->
+                    <div class="sub-toolbar">
+                        <div class="search-box-wrap">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="catalogSearchInput" class="search-input" placeholder="Tìm kiếm mẫu thiệp hoặc video (VD: Thiệp 20, Video 01)...">
+                            <i class="fa-solid fa-xmark search-clear-btn" id="searchClearBtn" title="Xóa tìm kiếm"></i>
+                        </div>
+
+                        <div class="sub-filter-tags">
+                            <button class="tag-btn active" data-tag="all">Tất cả mẫu</button>
+                            <button class="tag-btn" data-tag="best">🔥 Bán chạy nhất</button>
+                            <button class="tag-btn" data-tag="new">✨ Mẫu mới nhất</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Counter -->
+                <div class="results-summary" id="resultsSummary">
+                    Đang nạp dữ liệu mẫu thiệp cưới...
+                </div>
+
+                <!-- Cards Grid Container -->
+                <div class="cards-grid" id="catalogCardsGrid">
+                    <!-- Cards will be dynamically injected here by main.js -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>LOVE WEDDING</h3>
+                    <p>Chuyên thiết kế thiệp cưới online, thiệp mời điện tử, video cưới và slide trình chiếu màn hình LED cho ngày trọng đại.</p>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Hotline / Zalo: <strong>0326.677.811</strong></span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Email: contact@lovewedding.vn</span>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Danh Mục Mẫu</h4>
+                    <ul class="footer-links">
+                        <li><a href="./catalog.html?tab=weddingCards">Thiệp cưới điện tử</a></li>
+                        <li><a href="./catalog.html?tab=invitationCards">Thiệp mời báo cưới 2 mặt</a></li>
+                        <li><a href="./catalog.html?tab=weddingVideos">Video cưới trình chiếu LED</a></li>
+                        <li><a href="./catalog.html?tab=birthdayCards">Thiệp sinh nhật &amp; sự kiện</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Liên Kết Nhanh</h4>
+                    <ul class="footer-links">
+                        <li><a href="./index.html#hero">Trang chủ</a></li>
+                        <li><a href="./index.html#pricing">Bảng giá dịch vụ</a></li>
+                        <li><a href="./index.html#features">Ưu điểm nổi bật</a></li>
+                        <li><a href="./index.html#process">Quy trình làm thiệp</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Cam Kết Dịch Vụ</h4>
+                    <p>✨ Thiết kế tỉ mỉ, tôn trọng phong cách riêng</p>
+                    <p>⚡ Hoàn thiện đúng hẹn chỉ sau 24h</p>
+                    <p>💖 Hỗ trợ tận tình cho đến tận ngày cưới</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Love Wedding. All rights reserved. Thiết kế thiệp cưới online cao cấp.</p>
+                <p>Hotline hỗ trợ khách hàng: <a href="tel:0326677811" style="color: var(--gold-light);">0326.677.811</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VIDEO LIGHTBOX MODAL -->
+    <div id="videoModalOverlay" class="video-modal-overlay">
+        <div class="video-modal-container">
+            <div class="modal-header-bar">
+                <h3 id="modalVideoTitle" class="modal-title-text">Xem Video Cưới</h3>
+                <button class="btn-close-modal" id="modalCloseBtn" title="Đóng modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-player-wrap">
+                <video id="modalVideoPlayer" controls playsinline></video>
+                <iframe id="modalYoutubePlayer" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+
+            <div class="modal-footer-bar">
+                <div class="modal-price-display" id="modalVideoPrice">189.000đ</div>
+                <a id="modalVideoOrderBtn" href="https://zalo.me/0326677811" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <span>Đặt Làm Video Này</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING ACTIONS WIDGET -->
+    <div class="floating-actions-container">
+        <button id="petalsToggleBtn" class="btn-floating btn-petals-toggle" title="Tắt / Bật hiệu ứng hoa rơi">
+            <i class="fa-solid fa-leaf"></i>
+        </button>
+
+        <button id="backToTopBtn" class="btn-floating back-to-top" title="Lên đầu trang">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+
+        <a href="https://zalo.me/0326677811" target="_blank" rel="noopener noreferrer" class="btn-floating zalo-pulse" title="Tư vấn qua Zalo">
+            <i class="fa-solid fa-comment-dots"></i>
+        </a>
+    </div>
+
+    <!-- Main Script -->
+    <script src="./js/main.js"></script>
+</body>
+
+</html>

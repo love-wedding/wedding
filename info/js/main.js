@@ -1,4 +1,4 @@
-﻿/**
+/**
  * LOVE WEDDING - LUXURY WEDDING SHOWCASE
  * Features:
  * - Dynamic data fetch & filter from data.json
@@ -22,7 +22,8 @@ const state = {
     activeTag: 'all',
     searchQuery: '',
     guestName: '',
-    petalsEnabled: true
+    petalsEnabled: true,
+    sliderIndex: 0
 };
 
 const ZALO_PHONE = '0326677811';
@@ -30,11 +31,24 @@ const ZALO_PHONE = '0326677811';
 // Initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
     checkGuestUrlParam();
+    checkCategoryUrlParam();
     initPetalsCanvas();
     fetchCatalogData();
     setupEventListeners();
     setupScrollEffects();
 });
+
+function checkCategoryUrlParam() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const tabParam = urlParams.get('tab');
+    const validTabs = ['weddingCards', 'invitationCards', 'weddingVideos', 'birthdayCards'];
+    if (tabParam && validTabs.includes(tabParam)) {
+        state.activeCategory = tabParam;
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.tab === tabParam);
+        });
+    }
+}
 
 /* ==========================================================================
    0. YOUTUBE HELPERS
@@ -111,10 +125,25 @@ async function fetchCatalogData() {
         state.data.weddingVideos = json.weddingVideos || [];
         state.data.birthdayCards = json.birthdayCards || [];
 
-        updateTabCounters();
-        renderCatalog();
+        if (document.getElementById('phoneSliderStage')) {
+            initPhoneSlider();
+        }
+        if (document.getElementById('catalogCardsGrid')) {
+            updateTabCounters();
+            renderCatalog();
+        }
     } catch (err) {
         console.error('Lỗi nạp dữ liệu:', err);
+        const stage = document.getElementById('phoneSliderStage');
+        if (stage) {
+            stage.innerHTML = `
+                <div class="catalog-empty-box">
+                    <div class="empty-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <h3 class="empty-title">Không thể tải dữ liệu mẫu thiệp</h3>
+                    <p class="empty-desc">Vui lòng kiểm tra lại kết nối hoặc file data.json.</p>
+                </div>
+            `;
+        }
         const container = document.getElementById('catalogCardsGrid');
         if (container) {
             container.innerHTML = `
@@ -217,6 +246,13 @@ function renderCatalog() {
 
         if (isVideo) {
             const itemAttr = encodeItemForAttr(item);
+            const lowerName = (item.name || '').toLowerCase();
+            const isSlideItem = lowerName.includes('slide');
+            let studioTemplate = 'luxury-gold';
+            if (lowerName.includes('trắng')) studioTemplate = 'pure-white';
+            else if (lowerName.includes('2')) studioTemplate = 'cinematic-dark';
+            else if (lowerName.includes('3') || lowerName.includes('hiện đại')) studioTemplate = 'modern-editorial';
+
             return `
                 <div class="wedding-card video-card" data-index="${idx}">
                     <div class="card-media" onclick="openVideoModal('${itemAttr}')">
@@ -235,6 +271,10 @@ function renderCatalog() {
                             <button class="btn-card-view" onclick="openVideoModal('${itemAttr}')">
                                 <i class="fa-solid fa-play"></i> Xem video
                             </button>
+                            ${isSlideItem ? `
+                            <a class="btn-card-view" href="./slide-studio.html?template=${studioTemplate}" title="Chọn mẫu slide này để chỉnh sửa & xuất MP4" style="background: rgba(197, 155, 39, 0.14); color: var(--gold-dark); border-color: var(--border-gold);">
+                                <i class="fa-solid fa-sliders"></i> Sửa Slide
+                            </a>` : ''}
                             <a class="btn-card-order" href="${zaloOrderUrl}" target="_blank" rel="noopener noreferrer" title="Đặt video này qua Zalo">
                                 <i class="fa-solid fa-comment-dots"></i>
                             </a>
@@ -596,4 +636,185 @@ function initPetalsCanvas() {
     }
 
     animate();
+}
+
+/* ==========================================================================
+   8. HOME 3D PHONE COVERFLOW SLIDER
+   ========================================================================== */
+function initPhoneSlider() {
+    const stage = document.getElementById('phoneSliderStage');
+    const prevBtn = document.getElementById('sliderPrevBtn');
+    const nextBtn = document.getElementById('sliderNextBtn');
+    const cards = state.data.weddingCards || [];
+
+    if (!stage) return;
+
+    if (cards.length === 0) {
+        stage.innerHTML = `
+            <div class="catalog-empty-box">
+                <div class="empty-icon"><i class="fa-regular fa-folder-open"></i></div>
+                <h3 class="empty-title">Chưa có mẫu thiệp nào</h3>
+            </div>
+        `;
+        return;
+    }
+
+    // Build slide elements once for smooth CSS transitions
+    stage.innerHTML = cards.map((item, idx) => {
+        const badgeHtml = getBadgeHtml(item.tag);
+        return `
+            <div class="phone-slide-item" data-index="${idx}" data-offset="hidden">
+                <div class="phone-slide-shell">
+                    <div class="phone-notch" aria-hidden="true"></div>
+                    <div class="phone-screen">
+                        ${badgeHtml}
+                        <img src="${item.image}" alt="${item.name}" loading="${idx < 5 ? 'eager' : 'lazy'}" onerror="this.src='./images/thiep-20.png'">
+                        <div class="phone-hover-cue">
+                            <i class="fa-solid fa-up-right-from-square"></i>
+                            <span>Bấm để xem bản chạy thử</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    let isPointerDown = false;
+    let startX = 0;
+    let hasDragged = false;
+
+    // Click handler for center (open demo) and side cards (slide to card)
+    stage.querySelectorAll('.phone-slide-item').forEach(el => {
+        el.addEventListener('click', () => {
+            if (hasDragged) return;
+            const idx = parseInt(el.dataset.index, 10);
+            if (idx === state.sliderIndex) {
+                const item = cards[idx];
+                const demoUrl = getPersonalizedUrl(item.url || '#');
+                if (demoUrl && demoUrl !== '#') {
+                    window.open(demoUrl, '_blank', 'noopener,noreferrer');
+                }
+            } else {
+                state.sliderIndex = idx;
+                updatePhoneSlider();
+            }
+        });
+    });
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => stepPhoneSlider(-1));
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => stepPhoneSlider(1));
+    }
+
+    // Keyboard navigation when stage is focused
+    stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            stepPhoneSlider(-1);
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            stepPhoneSlider(1);
+        }
+    });
+
+    // Touch & mouse swipe support
+    const onDragStart = (x) => {
+        isPointerDown = true;
+        startX = x;
+        hasDragged = false;
+    };
+
+    const onDragEnd = (x) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        const deltaX = x - startX;
+        if (Math.abs(deltaX) > 38) {
+            hasDragged = true;
+            stepPhoneSlider(deltaX < 0 ? 1 : -1);
+            setTimeout(() => { hasDragged = false; }, 60);
+        }
+    };
+
+    stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) onDragStart(e.touches[0].clientX);
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length === 1) onDragEnd(e.changedTouches[0].clientX);
+    }, { passive: true });
+
+    stage.addEventListener('mousedown', (e) => {
+        if (e.button === 0) onDragStart(e.clientX);
+    });
+
+    window.addEventListener('mouseup', (e) => {
+        if (isPointerDown) onDragEnd(e.clientX);
+    });
+
+    updatePhoneSlider();
+}
+
+function stepPhoneSlider(direction) {
+    const total = (state.data.weddingCards || []).length;
+    if (total === 0) return;
+    state.sliderIndex = (state.sliderIndex + direction + total) % total;
+    updatePhoneSlider();
+}
+
+function updatePhoneSlider() {
+    const stage = document.getElementById('phoneSliderStage');
+    const cards = state.data.weddingCards || [];
+    const total = cards.length;
+    if (!stage || total === 0) return;
+
+    const active = state.sliderIndex;
+    const half = Math.floor(total / 2);
+
+    stage.querySelectorAll('.phone-slide-item').forEach(el => {
+        const idx = parseInt(el.dataset.index, 10);
+        let diff = idx - active;
+
+        // Circular shortest path
+        if (diff > half) diff -= total;
+        if (diff < -half) diff += total;
+
+        if (diff >= -2 && diff <= 2) {
+            el.setAttribute('data-offset', String(diff));
+            el.setAttribute('aria-hidden', 'false');
+        } else {
+            el.setAttribute('data-offset', 'hidden');
+            el.setAttribute('aria-hidden', 'true');
+        }
+    });
+
+    // Update counter & active card details
+    const current = cards[active];
+    const counterEl = document.getElementById('sliderCounter');
+    const titleEl = document.getElementById('sliderItemTitle');
+    const descEl = document.getElementById('sliderItemDesc');
+    const priceEl = document.getElementById('sliderItemPrice');
+    const demoBtn = document.getElementById('sliderDemoBtn');
+    const orderBtn = document.getElementById('sliderOrderBtn');
+
+    if (counterEl) {
+        const pad = (n) => String(n).padStart(2, '0');
+        counterEl.textContent = `${pad(active + 1)} / ${pad(total)}`;
+    }
+    if (titleEl) {
+        titleEl.textContent = current.title || current.name || 'Mẫu Thiệp Cưới';
+    }
+    if (descEl) {
+        descEl.textContent = current.description || 'Thiết kế thiệp cưới online tinh tế, tích hợp Google Maps, album ảnh HD & mã QR mừng cưới.';
+    }
+    if (priceEl) {
+        priceEl.innerHTML = `Giá ưu đãi: <strong>${current.price || '139.000đ'}</strong>`;
+    }
+    if (demoBtn) {
+        demoBtn.href = getPersonalizedUrl(current.url || '#');
+    }
+    if (orderBtn) {
+        orderBtn.href = `https://zalo.me/${ZALO_PHONE}?text=${encodeURIComponent('Xin chào, mình muốn tư vấn và đặt mẫu: ' + (current.name || current.title) + ' (' + (current.price || '') + ')')}`;
+    }
 }

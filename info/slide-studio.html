@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Slide Cưới &amp; Xuất Video MP4 | Love Wedding</title>
+    <meta name="description" content="Trình quản lý slide ảnh cưới chuyên nghiệp 16:9 và xuất video MP4 Full HD / 2K / 4K kèm nhạc nền trực tiếp trên trình duyệt.">
+
+    <!-- Google Fonts for Luxury Wedding Typography & Canvas Rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Studio Stylesheet -->
+    <link rel="stylesheet" href="./css/slide-studio.css">
+</head>
+
+<body>
+    <!-- Background Audio for Live Slideshow Preview -->
+    <audio id="studioAudioPlayer" preload="auto"></audio>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="multiSlideUploadInput" accept="image/*" multiple hidden>
+    <input type="file" id="singleImageReplaceInput" accept="image/*" hidden>
+    <input type="file" id="audioUploadInput" accept="audio/*" hidden>
+
+    <!-- Top Studio Header -->
+    <header class="studio-topbar">
+        <div class="topbar-left">
+            <a href="./index.html" class="topbar-back-btn" title="Về trang chủ">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Trang Chủ</span>
+            </a>
+            <a href="./catalog.html" class="topbar-link-pill" title="Xem kho mẫu thiệp & video">
+                <i class="fa-solid fa-grid-2"></i>
+                <span>Kho Mẫu</span>
+            </a>
+            <div class="topbar-brand">
+                <span class="brand-badge">SLIDE STUDIO</span>
+                <div class="brand-titles">
+                    <h1 id="studioHeaderCoupleTitle">Anh Tú &amp; Diệu Nhi</h1>
+                    <span id="studioHeaderStats">9 slides • 01:05</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+            <button type="button" id="btnChangeTemplate" class="btn-topbar-ghost hidden" title="Chọn lại mẫu slide khác">
+                <i class="fa-solid fa-swatchbook"></i>
+                <span class="hide-sm">Đổi Mẫu Slide</span>
+            </button>
+            <button type="button" id="btnResetSlides" class="btn-topbar-ghost hidden" title="Khôi phục bộ slide mẫu ban đầu">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span class="hide-sm">Mặc Định</span>
+            </button>
+            <button type="button" id="btnFullscreenStage" class="btn-topbar-ghost hidden" title="Trình chiếu toàn màn hình (F)">
+                <i class="fa-solid fa-expand"></i>
+                <span class="hide-sm">Chiếu LED</span>
+            </button>
+            <button type="button" id="btnOpenExportModal" class="btn-topbar-export hidden">
+                <i class="fa-solid fa-film"></i>
+                <span>Xuất Video MP4</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- STEP 1: SLIDE TEMPLATE PICKER SCREEN -->
+    <section id="slideTemplatePickerView" class="template-picker-section">
+        <div class="template-picker-container">
+            <div class="picker-hero">
+                <span class="picker-step-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> Bước 1 / 2 • Chọn Mẫu Slide</span>
+                <h2 class="picker-title">Chọn Mẫu Slide Cưới Để Chỉnh Sửa &amp; Xuất MP4</h2>
+                <p class="picker-desc">Chọn một mẫu trình chiếu 16:9 phù hợp phong cách đám cưới của bạn. Sau khi chọn, bạn có thể thay ảnh, sửa tên cô dâu chú rể, đổi nhạc nền và xuất video MP4 Full HD / 2K / 4K.</p>
+            </div>
+
+            <div class="template-cards-grid" id="templatePickerGrid">
+                <!-- Template cards rendered dynamically by slide-manager.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- STEP 2: MAIN SLIDE EDITOR & EXPORT WORKSPACE -->
+    <main class="studio-workspace hidden" id="studioEditorView">
+        <!-- LEFT / CENTER: Stage Preview + Playback Bar + Slide Filmstrip -->
+        <section class="studio-stage-column">
+            <!-- 16:9 Live Preview Stage -->
+            <div class="stage-card">
+                <div class="stage-viewport-wrap" id="stageViewportWrap">
+                    <canvas id="studioStageCanvas" width="1280" height="720"></canvas>
+
+                    <!-- Stage Overlay Controls (Bottom) -->
+                    <div class="stage-controls-bar" id="stageControlsBar">
+                        <div class="stage-ctrl-group">
+                            <button type="button" id="btnStagePrev" class="stage-ctrl-btn" title="Slide trước">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            <button type="button" id="btnStagePlayPause" class="stage-ctrl-btn stage-play-btn" title="Phát / Tạm dừng (Space)">
+                                <i class="fa-solid fa-play" id="stagePlayIcon"></i>
+                            </button>
+                            <button type="button" id="btnStageNext" class="stage-ctrl-btn" title="Slide tiếp theo">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                            <span class="stage-time-readout" id="stageTimeReadout">00:00 / 01:05</span>
+                        </div>
+
+                        <div class="stage-timeline-scrubber">
+                            <input type="range" id="stageTimelineRange" min="0" max="1000" value="0" aria-label="Tiến độ trình chiếu">
+                        </div>
+
+                        <div class="stage-ctrl-group">
+                            <button type="button" id="btnStageMute" class="stage-ctrl-btn" title="Bật / Tắt nhạc">
+                                <i class="fa-solid fa-volume-high" id="stageMuteIcon"></i>
+                            </button>
+                            <span class="stage-slide-counter" id="stageSlideCounter">01 / 09</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filmstrip / Slide Timeline Manager -->
+            <div class="filmstrip-panel">
+                <div class="filmstrip-header">
+                    <div class="filmstrip-title">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Danh Sách Slide Trình Chiếu</span>
+                        <span class="filmstrip-badge" id="filmstripTotalBadge">9 slides</span>
+                    </div>
+                    <div class="filmstrip-actions">
+                        <button type="button" id="btnAddPhotosSlide" class="btn-chip-primary">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Thêm Ảnh Slide</span>
+                        </button>
+                        <button type="button" id="btnAddDuoSlide" class="btn-chip-outline">
+                            <i class="fa-solid fa-table-columns"></i>
+                            <span>+ Slide 2 Ảnh</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filmstrip-track" id="filmstripTrack">
+                    <!-- Slide thumbnails injected dynamically by slide-manager.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT SIDEBAR: Slide Editor, Couple Info, Background Music -->
+        <aside class="studio-inspector-column">
+            <nav class="inspector-tabs" role="tablist">
+                <button type="button" class="inspector-tab active" data-tab="slide">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Sửa Slide</span>
+                </button>
+                <button type="button" class="inspector-tab" data-tab="couple">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Cặp Đôi</span>
+                </button>
+                <button type="button" class="inspector-tab" data-tab="audio">
+                    <i class="fa-solid fa-music"></i>
+                    <span>Nhạc Nền</span>
+                </button>
+            </nav>
+
+            <div class="inspector-scroll-body">
+                <!-- TAB 1: SLIDE INSPECTOR -->
+                <div class="inspector-panel active" id="panel-slide">
+                    <div class="inspector-slide-header">
+                        <div>
+                            <span class="inspector-eyebrow" id="selectedSlideBadge">SLIDE #1</span>
+                            <h2 class="inspector-heading" id="selectedSlideHeading">Slide Mở Đầu (Intro)</h2>
+                        </div>
+                        <div class="slide-order-actions">
+                            <button type="button" id="btnMoveSlideLeft" class="btn-icon-sm" title="Di chuyển lên trước">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button type="button" id="btnMoveSlideRight" class="btn-icon-sm" title="Di chuyển ra sau">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                            <button type="button" id="btnDuplicateSlide" class="btn-icon-sm" title="Nhân đôi slide này">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <button type="button" id="btnDeleteSlide" class="btn-icon-sm danger" title="Xóa slide này">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="field-grid-2">
+                        <div class="field-group">
+                            <label for="slideTypeSelect">Kiểu bố cục Slide</label>
+                            <select id="slideTypeSelect" class="studio-input">
+                                <option value="intro">Intro (Mở đầu Save the Date)</option>
+                                <option value="editorial">Editorial (Ảnh đơn + Chữ)</option>
+                                <option value="horizontal">Horizontal (Ảnh ngang tràn viền)</option>
+                                <option value="duo">Duo (2 Ảnh chân dung song song)</option>
+                                <option value="outro">Outro (Slide Cảm Ơn cuối)</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="slideDurationInput">Thời lượng (giây): <strong id="slideDurationVal">7s</strong></label>
+                            <input type="range" id="slideDurationInput" class="studio-range" min="3" max="15" step="0.5" value="7">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="slideAnimationSelect">Hiệu ứng chuyển động (Ken Burns)</label>
+                        <select id="slideAnimationSelect" class="studio-input">
+                            <option value="ken-burns-in">Phóng to nhẹ vào trung tâm (Zoom In)</option>
+                            <option value="ken-burns-out">Thu nhỏ dần ra toàn cảnh (Zoom Out)</option>
+                            <option value="ken-burns-pan-left">Lia máy từ phải sang trái (Pan Left)</option>
+                            <option value="ken-burns-pan-right">Lia máy từ trái sang phải (Pan Right)</option>
+                            <option value="ken-burns-zoom-slide2">Zoom điện ảnh chậm (Cinematic)</option>
+                        </select>
+                    </div>
+
+                    <!-- Image Pickers -->
+                    <div class="field-group" id="singleImageGroup">
+                        <label>Hình ảnh Slide</label>
+                        <div class="image-picker-card">
+                            <img id="slideBgPreviewImg" src="./assets/slides/minh_hien.jpg" alt="Preview">
+                            <div class="image-picker-actions">
+                                <button type="button" class="btn-chip-primary" data-upload-target="bgImage">
+                                    <i class="fa-solid fa-upload"></i> Tải ảnh từ máy
+                                </button>
+                                <select id="slideBuiltInGallerySelect" class="studio-input" aria-label="Chọn từ ảnh mẫu">
+                                    <option value="">-- Hoặc chọn ảnh mẫu có sẵn --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field-group hidden" id="duoImagesGroup">
+                        <label>2 Ảnh Song Song (Trái &amp; Phải)</label>
+                        <div class="duo-picker-grid">
+                            <div class="duo-picker-item">
+                                <img id="slideLeftPreviewImg" src="./assets/slides/cr.jpg" alt="Ảnh trái">
+                                <button type="button" class="btn-chip-outline" data-upload-target="leftImage">
+                                    <i class="fa-solid fa-upload"></i> Đổi ảnh trái
+                                </button>
+                            </div>
+                            <div class="duo-picker-item">
+                                <img id="slideRightPreviewImg" src="./assets/slides/cd.jpg" alt="Ảnh phải">
+                                <button type="button" class="btn-chip-outline" data-upload-target="rightImage">
+                                    <i class="fa-solid fa-upload"></i> Đổi ảnh phải
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Text Fields by Slide Type -->
+                    <div id="editorialTextFields">
+                        <div class="field-group">
+                            <label for="slideTitleInput">Tiêu đề chính (góc dưới trái)</label>
+                            <input type="text" id="slideTitleInput" class="studio-input" placeholder="VD: JOURNEY OF LOVE">
+                        </div>
+                        <div class="field-group">
+                            <label for="slideSubtitleInput">Phụ đề</label>
+                            <input type="text" id="slideSubtitleInput" class="studio-input" placeholder="VD: CHAPTER ONE • THE BEGINNING">
+                        </div>
+                        <div class="field-group">
+                            <label for="slideQuoteInput">Trích dẫn giữa dưới (Quote)</label>
+                            <input type="text" id="slideQuoteInput" class="studio-input" placeholder="VD: Every love story is beautiful...">
+                        </div>
+                        <div class="field-grid-2">
+                            <div class="field-group">
+                                <label for="slideScriptInput">Chữ thư pháp (góc trên phải)</label>
+                                <input type="text" id="slideScriptInput" class="studio-input" placeholder="VD: Save the Date">
+                            </div>
+                            <div class="field-group">
+                                <label for="slideScriptSubInput">Dòng phụ chữ thư pháp</label>
+                                <input type="text" id="slideScriptSubInput" class="studio-input" placeholder="VD: FOREVER & ALWAYS">
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label for="slideWatermarkInput">Chữ ký Studio / Watermark</label>
+                            <input type="text" id="slideWatermarkInput" class="studio-input" placeholder="VD: LOVE WEDDING STUDIO">
+                        </div>
+                    </div>
+
+                    <div id="duoTextFields" class="hidden">
+                        <div class="field-group">
+                            <label for="duoTagInput">Nhãn trên</label>
+                            <input type="text" id="duoTagInput" class="studio-input" placeholder="MEMORIES">
+                        </div>
+                        <div class="field-group">
+                            <label for="duoScriptInput">Chữ thư pháp ở giữa</label>
+                            <input type="text" id="duoScriptInput" class="studio-input" placeholder="Together">
+                        </div>
+                        <div class="field-group">
+                            <label for="duoDateInput">Ngày hiển thị</label>
+                            <input type="text" id="duoDateInput" class="studio-input" placeholder="06 • 06 • 2026">
+                        </div>
+                    </div>
+
+                    <div id="outroTextFields" class="hidden">
+                        <div class="field-group">
+                            <label for="outroPretitleInput">Dòng chào phía trên</label>
+                            <input type="text" id="outroPretitleInput" class="studio-input" placeholder="HÂN HẠNH ĐƯỢC ĐÓN TIẾP QUÝ KHÁCH">
+                        </div>
+                        <div class="field-group">
+                            <label for="outroScriptInput">Chữ thư pháp chính</label>
+                            <input type="text" id="outroScriptInput" class="studio-input" placeholder="Thank You!">
+                        </div>
+                        <div class="field-group">
+                            <label for="outroMessageInput">Lời cảm ơn dưới cùng</label>
+                            <input type="text" id="outroMessageInput" class="studio-input" placeholder="CẢM ƠN QUÝ KHÁCH ĐÃ ĐẾN CHUNG VUI...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: COUPLE & GLOBAL SETTINGS -->
+                <div class="inspector-panel" id="panel-couple">
+                    <h2 class="inspector-heading" style="margin-bottom: 14px;">Thông Tin Cặp Đôi &amp; Sân Khấu</h2>
+                    <div class="field-grid-2">
+                        <div class="field-group">
+                            <label for="cfgGroomInput">Tên Chú Rể</label>
+                            <input type="text" id="cfgGroomInput" class="studio-input" value="ANH TÚ">
+                        </div>
+                        <div class="field-group">
+                            <label for="cfgBrideInput">Tên Cô Dâu</label>
+                            <input type="text" id="cfgBrideInput" class="studio-input" value="DIỆU NHI">
+                        </div>
+                    </div>
+
+                    <div class="field-grid-2">
+                        <div class="field-group">
+                            <label for="cfgDateInput">Ngày Cưới</label>
+                            <input type="text" id="cfgDateInput" class="studio-input" value="06.06.2026">
+                        </div>
+                        <div class="field-group">
+                            <label for="cfgTitleInput">Khẩu hiệu Slide Mở Đầu</label>
+                            <input type="text" id="cfgTitleInput" class="studio-input" value="WE'RE GETTING MARRIED">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="cfgGuestInput">Tên Khách Mời Cá Nhân Hóa (Tùy chọn)</label>
+                        <input type="text" id="cfgGuestInput" class="studio-input" placeholder="Để trống nếu chiếu chung màn hình LED">
+                        <span class="field-hint">Nếu nhập tên, huy hiệu "Trân trọng kính mời..." sẽ xuất hiện ở Slide đầu &amp; Slide cảm ơn.</span>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="cfgLayoutModeSelect">Hiển thị ảnh dọc trên màn hình 16:9</label>
+                        <select id="cfgLayoutModeSelect" class="studio-input">
+                            <option value="ambient">Nền mờ Ambient LED + Ảnh nổi giữa (Khuyên dùng)</option>
+                            <option value="cover">Tràn viền toàn màn hình (Cover)</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="cfgTransitionInput">Thời gian chuyển cảnh mượt: <strong id="cfgTransitionVal">1.6s</strong></label>
+                        <input type="range" id="cfgTransitionInput" class="studio-range" min="0.6" max="2.5" step="0.2" value="1.6">
+                    </div>
+
+                    <label class="toggle-row">
+                        <input type="checkbox" id="cfgShowBokehCheckbox" checked>
+                        <span>Hiển thị hiệu ứng hạt Bokeh vàng lấp lánh</span>
+                    </label>
+                </div>
+
+                <!-- TAB 3: BACKGROUND AUDIO -->
+                <div class="inspector-panel" id="panel-audio">
+                    <h2 class="inspector-heading" style="margin-bottom: 14px;">Nhạc Nền Slideshow &amp; Video</h2>
+
+                    <div class="audio-source-box">
+                        <div class="audio-track-info">
+                            <div class="audio-icon-circle"><i class="fa-solid fa-compact-disc"></i></div>
+                            <div>
+                                <div class="audio-track-name" id="audioTrackName">music.mp3 (Nhạc Cưới Mặc Định)</div>
+                                <div class="audio-track-sub" id="audioTrackMeta">MP3 • Tự động cắt &amp; lặp khớp thời lượng video</div>
+                            </div>
+                        </div>
+                        <div class="audio-btn-row">
+                            <button type="button" id="btnUploadAudio" class="btn-chip-primary">
+                                <i class="fa-solid fa-music"></i> Chọn nhạc từ máy (MP3/WAV/AAC)
+                            </button>
+                            <button type="button" id="btnUseDefaultAudio" class="btn-chip-outline">
+                                Dùng nhạc mặc định
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="cfgAudioVolume">Âm lượng nhạc nền: <strong id="cfgAudioVolumeVal">85%</strong></label>
+                        <input type="range" id="cfgAudioVolume" class="studio-range" min="0" max="100" step="5" value="85">
+                    </div>
+
+                    <div class="field-grid-2">
+                        <div class="field-group">
+                            <label for="cfgAudioFadeIn">Fade-in đầu (giây): <strong id="cfgAudioFadeInVal">1.5s</strong></label>
+                            <input type="range" id="cfgAudioFadeIn" class="studio-range" min="0" max="4" step="0.5" value="1.5">
+                        </div>
+                        <div class="field-group">
+                            <label for="cfgAudioFadeOut">Fade-out cuối (giây): <strong id="cfgAudioFadeOutVal">2.5s</strong></label>
+                            <input type="range" id="cfgAudioFadeOut" class="studio-range" min="0" max="5" step="0.5" value="2.5">
+                        </div>
+                    </div>
+
+                    <label class="toggle-row">
+                        <input type="checkbox" id="cfgAudioLoop" checked>
+                        <span>Tự động lặp lại nếu video dài hơn bài nhạc</span>
+                    </label>
+
+                    <div class="audio-preview-hint">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Nhạc nền được giải mã sang PCM và mã hóa chuẩn AAC trong container MP4, tự động đồng bộ chính xác với từng khung hình.</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- ======================================================================
+         PROFESSIONAL VIDEO EXPORT MODAL (CONFIG -> PROGRESS -> RESULT)
+         ====================================================================== -->
+    <div id="exportVideoModal" class="export-modal-overlay" aria-hidden="true">
+        <div class="export-modal-card">
+            <div class="export-modal-header">
+                <div class="export-header-title">
+                    <span class="export-badge"><i class="fa-solid fa-film"></i> VideoExportEngine</span>
+                    <h2 id="exportModalHeading">Xuất Video MP4 Chuyên Nghiệp</h2>
+                </div>
+                <button type="button" id="btnCloseExportModal" class="btn-modal-close" aria-label="Đóng">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- STEP 1: CONFIGURATION -->
+            <div class="export-step-view active" id="exportStepConfig">
+                <div class="export-modal-body">
+                    <div class="field-group">
+                        <label for="exportFileNameInput">Tên file video xuất ra</label>
+                        <input type="text" id="exportFileNameInput" class="studio-input" placeholder="TenCoDau_TenChuRe_Wedding">
+                    </div>
+
+                    <div class="field-group">
+                        <label>Độ phân giải (Tỉ lệ chuẩn 16:9)</label>
+                        <div class="res-cards-grid">
+                            <label class="res-option">
+                                <input type="radio" name="exportResolution" value="720p">
+                                <div class="res-box">
+                                    <strong>HD</strong>
+                                    <span>1280 × 720</span>
+                                </div>
+                            </label>
+                            <label class="res-option">
+                                <input type="radio" name="exportResolution" value="1080p" checked>
+                                <div class="res-box">
+                                    <strong>Full HD</strong>
+                                    <span>1920 × 1080</span>
+                                </div>
+                            </label>
+                            <label class="res-option">
+                                <input type="radio" name="exportResolution" value="2k">
+                                <div class="res-box">
+                                    <strong>2K QHD</strong>
+                                    <span>2560 × 1440</span>
+                                </div>
+                            </label>
+                            <label class="res-option">
+                                <input type="radio" name="exportResolution" value="4k">
+                                <div class="res-box">
+                                    <strong>4K Ultra</strong>
+                                    <span>3840 × 2160</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="field-grid-3">
+                        <div class="field-group">
+                            <label for="exportFpsSelect">Tốc độ khung hình (FPS)</label>
+                            <select id="exportFpsSelect" class="studio-input">
+                                <option value="24">24 FPS (Điện ảnh)</option>
+                                <option value="30" selected>30 FPS (Chuẩn mượt)</option>
+                                <option value="60">60 FPS (Siêu mượt)</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="exportQualitySelect">Chất lượng Bitrate</label>
+                            <select id="exportQualitySelect" class="studio-input">
+                                <option value="standard">Tiêu chuẩn</option>
+                                <option value="high" selected>Cao (Khuyên dùng)</option>
+                                <option value="ultra">Siêu nét (Master)</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="exportIncludeAudioSelect">Nhạc nền video</label>
+                            <select id="exportIncludeAudioSelect" class="studio-input">
+                                <option value="yes" selected>Kèm nhạc nền</option>
+                                <option value="no">Không có nhạc</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Summary Specs -->
+                    <div class="export-summary-strip">
+                        <div><span>Thời lượng dự kiến</span><strong id="exportSummaryDuration">01:05</strong></div>
+                        <div><span>Tổng số Frame</span><strong id="exportSummaryFrames">1.950 frames</strong></div>
+                        <div><span>Bitrate Video</span><strong id="exportSummaryBitrate">10.0 Mbps</strong></div>
+                        <div><span>Nhạc nền</span><strong id="exportSummaryAudio">music.mp3</strong></div>
+                    </div>
+
+                    <!-- Live Capability Check Banner -->
+                    <div class="capability-banner" id="exportCapabilityBanner">
+                        <i class="fa-solid fa-circle-notch fa-spin"></i>
+                        <span>Đang kiểm tra khả năng mã hóa H.264 &amp; AAC của thiết bị...</span>
+                    </div>
+                </div>
+
+                <div class="export-modal-footer">
+                    <button type="button" id="btnCancelConfigModal" class="btn-topbar-ghost">Đóng</button>
+                    <button type="button" id="btnStartVideoExport" class="btn-topbar-export">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Bắt Đầu Xuất Video</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: EXPORTING PROGRESS -->
+            <div class="export-step-view" id="exportStepProgress">
+                <div class="export-modal-body progress-view-body">
+                    <div class="progress-preview-box">
+                        <canvas id="exportMiniPreviewCanvas" width="480" height="270"></canvas>
+                        <span class="preview-live-tag">FRAME RENDER PREVIEW</span>
+                    </div>
+
+                    <div class="progress-status-header">
+                        <span id="exportProgressStatusText">Đang khởi tạo VideoExportEngine...</span>
+                        <strong id="exportProgressPercentText">0%</strong>
+                    </div>
+
+                    <div class="progress-bar-track">
+                        <div id="exportProgressBarFill" class="progress-bar-fill"></div>
+                    </div>
+
+                    <div class="progress-metrics-grid">
+                        <div class="metric-card">
+                            <span>Đã xử lý</span>
+                            <strong id="metricFramesCount">0 / 0 frames</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Thời gian đã chạy</span>
+                            <strong id="metricElapsedTime">00:00</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Ước tính còn lại</span>
+                            <strong id="metricEtaTime">Đang tính...</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Tốc độ mã hóa</span>
+                            <strong id="metricRenderFps">-- FPS</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-modal-footer">
+                    <span class="footer-note">Đang render tuần tự từng frame để bảo vệ RAM.</span>
+                    <button type="button" id="btnAbortVideoExport" class="btn-danger-outline">
+                        <i class="fa-solid fa-stop"></i>
+                        <span>Hủy Xuất Video</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: SUCCESS PREVIEW & DOWNLOAD -->
+            <div class="export-step-view" id="exportStepComplete">
+                <div class="export-modal-body complete-view-body">
+                    <div class="result-video-wrap">
+                        <video id="exportResultVideo" controls playsinline></video>
+                    </div>
+
+                    <div id="exportResultWarning" class="capability-banner warn hidden"></div>
+
+                    <div class="result-meta-grid">
+                        <div class="metric-card">
+                            <span>Tên tệp</span>
+                            <strong id="resultFileName">--</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Độ phân giải</span>
+                            <strong id="resultResolution">--</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Thời lượng</span>
+                            <strong id="resultDuration">--</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Dung lượng file</span>
+                            <strong id="resultFileSize">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="result-engine-line" id="resultEngineInfo"></div>
+                </div>
+
+                <div class="export-modal-footer complete-footer">
+                    <div class="complete-left-btns">
+                        <button type="button" id="btnToggleResultPlay" class="btn-topbar-ghost">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Phát / Tạm dừng</span>
+                        </button>
+                        <button type="button" id="btnReExportDifferent" class="btn-topbar-ghost">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span>Xuất lại cấu hình khác</span>
+                        </button>
+                    </div>
+                    <a id="btnDownloadExportedFile" href="#" download="CoDau_ChuRe_Wedding.mp4" class="btn-topbar-export">
+                        <i class="fa-solid fa-download"></i>
+                        <span id="downloadBtnLabel">Tải MP4 Về Máy</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Export Engine Modules (Vanilla JS) -->
+    <script src="./js/video-export/mp4-muxer.min.js"></script>
+    <script src="./js/video-export/ExportConfig.js"></script>
+    <script src="./js/video-export/CanvasRenderer.js"></script>
+    <script src="./js/video-export/AudioProcessor.js"></script>
+    <script src="./js/video-export/MP4Muxer.js"></script>
+    <script src="./js/video-export/WebCodecsEncoder.js"></script>
+    <script src="./js/video-export/MediaRecorderFallback.js"></script>
+    <script src="./js/video-export/VideoExportEngine.js"></script>
+    <script src="./js/video-export/index.js"></script>
+
+    <!-- Slide Manager Controller -->
+    <script src="./js/slide-manager.js"></script>
+</body>
+
+</html>
